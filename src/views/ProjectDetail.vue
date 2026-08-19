@@ -125,7 +125,7 @@
   <!-- GALLERY + CTA -->
   <section :class="sectionPad" class="w-full flex items-center justify-center mt-10 max-lg:mt-8">
     <div
-      class="w-full lg:w-6/8 mx-auto flex items-end gap-20 mb-20
+      class="w-full lg:w-6/8 mx-auto flex items-stretch gap-20 mb-20
              [@media(min-width:1000px)_and_(max-width:1600px)]:gap-12
              [@media(min-width:1000px)_and_(max-width:1600px)]:mb-16
              max-lg:flex-col max-lg:items-stretch max-lg:gap-8
@@ -135,11 +135,11 @@
       <div
         id="sliderGallery"
         ref="sliderGallery"
-        class="w-[45%] relative rounded-4xl overflow-hidden h-110
-               [@media(min-width:1000px)_and_(max-width:1600px)]:h-110
-               max-lg:w-full max-lg:h-115
-               max-md:h-95
-               max-sm:h-80"
+        class="w-[45%] relative rounded-4xl overflow-hidden min-h-110
+               [@media(min-width:1000px)_and_(max-width:1600px)]:min-h-110
+               max-lg:w-full max-lg:min-h-115
+               max-md:min-h-95
+               max-sm:min-h-80"
       >
         <button
           v-for="(image, index) in project.galleryImages"
@@ -188,7 +188,7 @@
       <!-- Text + CTA -->
       <div
         ref="textAndCta"
-        class="w-[55%] flex flex-col gap-6 pl-6 items-end justify-end
+        class="w-[55%] flex flex-col gap-6 pl-6 items-end justify-end self-end
                [@media(min-width:1000px)_and_(max-width:1600px)]:pl-4
                max-lg:w-full max-lg:pl-0 max-lg:items-start max-lg:justify-start
                min-w-0"
@@ -208,9 +208,12 @@
                  max-md:flex-col max-md:w-full max-md:gap-4"
         >
           <Button
+            v-if="project.link || project.buttonLabel"
             variant="outline"
             :href="project.link"
             target="_blank"
+            :download="project.downloadFilename"
+            :disabled="!project.link"
             :size="isMobileOrTablet ? 'small' : 'medium'"
             class="max-md:w-full"
           >

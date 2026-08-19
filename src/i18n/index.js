@@ -301,7 +301,29 @@ export function getProjects(locale) {
   return projects.map((project) => ({
     ...project,
     shortDescription: project.shortDescription,
-    ...(project.slug === "ramzen-ramen-restaurant-conversion-website"
+    ...(project.slug === "the-secret-garden-ux-ui-onboarding-frontend-application"
+      ? {
+          H2: "Case study UX/UI e front-end implementation focalizzato su onboarding, user journey e primi momenti di una desktop experience.",
+          shortDescription:
+            "Progetto UX/UI e front-end development per un'esperienza applicativa costruita attorno a onboarding chiaro, progressive disclosure e build desktop Windows funzionante.",
+          description:
+            "The Secret Garden e stato progettato come un'esperienza applicativa in cui il primo contatto conta quanto l'interfaccia finale. Il progetto aiuta l'utente a capire rapidamente che cos'e il prodotto, cosa deve fare dopo e perche e rilevante, senza sovraccaricarlo nella prima schermata. La sfida era creare un'esperienza atmosferica e riconoscibile, ma capace di guidare l'utente in modo chiaro dall'ingresso alla prima azione significativa. Il lavoro UX segue l'intero percorso: landing, onboarding, core experience, azioni principali e ritorno all'uso. Invece di mostrare subito tutte le funzioni, l'interfaccia usa progressive disclosure, ordine delle informazioni, gerarchia chiara delle CTA, feedback visivi e piccoli cambi di stato per ridurre il cognitive load nei primi cinque minuti.",
+          secondDescription:
+            "Una parte centrale del progetto e stata trattare l'onboarding come un vero momento di prodotto, non come una semplice introduzione. Il flow e stato strutturato attorno a comprensione, setup, prima azione e continuazione, usando wireframe per capire quante informazioni mostrare in ogni step. Le decisioni UX riguardano cosa mostrare prima, quali azioni posticipare, dove usare default per ridurre lo sforzo e come rendere il passo successivo evidente tramite microcopy. La direzione UI bilancia l'atmosfera Secret Garden con l'usabilita: tipografia, colori, immagini, card, form, navigazione e spacing sono stati trattati come un sistema coerente, capace di sostenere comportamento desktop e mobile. L'implementazione front-end ha tradotto il design in una vera applicazione, lavorando su component architecture, responsive behaviour, interazioni, motion e build portable per Windows.",
+          buttonLabel: "Download per Windows",
+        }
+      : project.slug === "noboard-local-first-task-management-desktop-app"
+      ? {
+          H2: "Not another task board. Case study UX/UI per una desktop app local-first attualmente in testing, pensata per chiarezza, calma e gestione del lavoro per clienti.",
+          shortDescription:
+            "Case study UX/UI e product design per un task manager local-first creato per freelance, creativi indipendenti e piccoli studi che hanno bisogno di chiarezza senza un altro SaaS complesso.",
+          description:
+            "NoBoard nasce da una domanda di prodotto molto concreta: perche i task manager diventano spesso un'altra cosa da gestire? Molti strumenti di produttivita sono potenti, ma aggiungono account, dashboard, notifiche, abbonamenti e configurazioni prima ancora di arrivare al lavoro vero. Per freelance e piccoli studi questa frizione e ancora piu evidente: clienti, progetti e task personali convivono, ma gli strumenti esistenti risultano spesso troppo generici o troppo pesanti. La sfida UX era progettare un'esperienza che sembrasse piu una scrivania personale che una nuova dashboard di produttivita. La direzione di prodotto si concentra su un'applicazione local-first e desktop-first, senza account obbligatorio, con gestione semplice di clienti e progetti, editing rapido dei task e un'interfaccia calma che aiuta a capire cosa richiede attenzione senza aprire mille pagine.",
+          secondDescription:
+            "Il processo UX include competitive analysis, bisogni utente, information architecture, user flow, wireframe, visual direction e definizione del sistema UI. Sono stati osservati pattern di strumenti come Notion, Trello, Asana e Linear per capire cosa sostiene la chiarezza e cosa invece genera frizione. La struttura finale segue un percorso semplice: Workspace, Projects, Tasks, Task details, con flussi come creare un progetto, selezionarlo, aggiungere task, organizzarli e completarli. A livello visivo, NoBoard evita deliberatamente il classico stile SaaS con gradienti blu-viola e card sospese. L'interfaccia usa una palette paper-like, espresso brown, toni caldi e muted, tipografia ispirata a Space Grotesk e un feeling tattile/editoriale. Il case study mette in evidenza decisioni UX come ridurre la profondita di navigazione, mettere i progetti prima delle dashboard, progettare local-first fin dall'inizio e mantenere una gerarchia visiva calma per l'uso quotidiano. Il design e stato poi portato in un vero prodotto desktop con Vue 3, TypeScript, Tailwind ed Electron.",
+          buttonLabel: "Download non ancora disponibile",
+        }
+      : project.slug === "ramzen-ramen-restaurant-conversion-website"
       ? {
           H2: "Un concept di sito per ristorante lanciato a maggio 2026, progettato per trasformare un'identità food anime-inspired in azioni chiare di prenotazione e takeaway.",
           shortDescription:

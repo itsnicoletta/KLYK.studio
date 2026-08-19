@@ -95,10 +95,87 @@ import img14_1 from './projectsAssets/project14_1.webp'
 import img14_2 from './projectsAssets/project14_2.webp'
 import img14_3 from './projectsAssets/project14_3.webp'
 
+//progetto 15 assets
+import cover15 from './projectsAssets/project15_cover.webp'
+import img15_1 from './projectsAssets/project15_1.webp'
+import img15_2 from './projectsAssets/project15_2.webp'
+import img15_3 from './projectsAssets/project15_3.webp'
+import img15_4 from './projectsAssets/project15_4.webp'
+
+//progetto 16 assets
+import cover16 from './projectsAssets/project16_cover.webp'
+import img16_1 from './projectsAssets/project16_1.webp'
+import img16_2 from './projectsAssets/project16_2.webp'
+import img16_3 from './projectsAssets/project16_3.webp'
+import vid16 from './projectsAssets/project16_video.webm'
+
 
 
 
 export const projects = [
+    {
+        id: 16,
+        slug: 'the-secret-garden-ux-ui-onboarding-frontend-application',
+        title: 'The Secret Garden',
+        H2: 'A UX/UI and front-end implementation case study focused on onboarding, user journey and the first moments of a desktop experience.',
+        year: '2026',
+        shortDescription:
+            'UX/UI design and front-end development project for an application experience built around clear onboarding, progressive disclosure and a working Windows desktop build.',
+        description: `The Secret Garden was designed as an application experience where the first interaction matters as much as the final interface. The project focuses on helping users understand what the product is, what they should do next and why it matters, without overwhelming them in the first screen. The challenge was to create an experience that could feel atmospheric and distinctive while still guiding the user through a clear path from entry to first meaningful action.
+    The UX work was shaped around the complete journey: landing, onboarding, core experience, main actions and return usage. Instead of showing every function immediately, the interface uses progressive disclosure, ordered information, clear CTA hierarchy, visual feedback and small state changes to reduce cognitive load during the first five minutes.`,
+        secondDescription: `A key part of the project was designing the onboarding as a real product moment, not a secondary intro. The flow was structured around understanding, setup, first action and continuation, with wireframes used to test how much information should appear at each step. Decisions focused on what to show first, which actions to delay, where defaults could reduce effort and how microcopy could make the next step feel obvious.
+    The visual direction balances a Secret Garden atmosphere with usability: typography, color, imagery, cards, forms, navigation and spacing were treated as a UI system that could support both desktop and mobile behavior. The front-end implementation translated the design into a working application, covering component structure, responsive behavior, interactions, motion and a Windows portable build. The result demonstrates how the experience was designed, guided and then carried into a real front end.`,
+        skills: [
+            'UX/UI Design',
+            'Front-End Development',
+            'Onboarding',
+            'User Journey',
+            'Information Architecture',
+            'User Flows',
+            'Wireframing',
+            'Design System',
+            'Responsive Design',
+            'Interaction Design',
+            'Motion Design',
+            'Windows Desktop App'
+        ],
+        coverImage: cover16,
+        galleryImages: [img16_1, img16_2, img16_3],
+        video: vid16,
+        link: '/downloads/The-Secret-Garden.exe',
+        downloadFilename: 'The-Secret-Garden.exe',
+        buttonLabel: 'Download for Windows'
+    },
+    {
+        id: 15,
+        slug: 'noboard-local-first-task-management-desktop-app',
+        title: 'NoBoard',
+        H2: 'Not another task board. A UX/UI case study for a local-first desktop task management application currently in testing, designed around clarity, calm and client-based work.',
+        year: '2026',
+        shortDescription:
+            'UX/UI and product design case study for a local-first task manager created for freelancers, independent creatives and small studios who need clarity without another complex SaaS platform.',
+        description: `NoBoard started from a personal product question: why do task managers so often become another thing to manage? Many productivity tools are powerful, but they can also add account setup, dashboards, notifications, subscription logic and layers of configuration before the user reaches the work itself. For freelancers and small studios, the friction is even more visible: client projects, personal tasks and delivery stages often live in the same mental space, but most tools either feel too generic or too heavy.
+    The design challenge was to shape a task management experience that feels more like a personal desk than another productivity dashboard. The product direction focused on a local-first, desktop-first application with no required account, simple project and client organization, fast task editing and a quiet interface that helps users understand what needs attention without opening endless nested pages.`,
+        secondDescription: `The UX process covered competitive analysis, user needs, information architecture, user flows, wireframes, visual direction and UI system definition. Patterns from tools like Notion, Trello, Asana and Linear were reviewed to understand what supports clarity and what creates friction. The final structure follows a simple path: Workspace to Projects to Tasks to Task details, with flows such as creating a project, selecting it, adding tasks, organizing them and completing work.
+    Visually, NoBoard deliberately avoids the usual blue-purple SaaS dashboard aesthetic. The interface uses a paper-like palette, espresso brown, warm muted tones, Space Grotesk-inspired typography and tactile editorial cues to create a calm offline workspace. The case study highlights core UX decisions: reducing navigation depth, putting projects before dashboards, treating local-first as a design principle, and keeping the visual hierarchy quiet enough for repeated daily use. The design was then translated into a real desktop product using Vue 3, TypeScript, Tailwind and Electron.`,
+        skills: [
+            'UX/UI Design',
+            'Product Design',
+            'Desktop Application',
+            'UX Research',
+            'Information Architecture',
+            'User Flows',
+            'Wireframing',
+            'Design System',
+            'Vue 3',
+            'TypeScript',
+            'Tailwind',
+            'Electron'
+        ],
+        coverImage: cover15,
+        galleryImages: [img15_1, img15_2, img15_3, img15_4],
+        buttonLabel: 'Download not available yet'
+    },
     {
         id: 14,
         slug: 'ramzen-ramen-restaurant-conversion-website',

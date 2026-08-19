@@ -1,4 +1,9 @@
 <template>
+    <div
+        class="fixed left-0 right-0 top-0 z-19 h-32 pointer-events-none bg-gradient-to-b from-[var(--color-bg-body)] to-transparent max-lg:h-28 max-sm:h-24"
+        aria-hidden="true"
+    ></div>
+
     <div class="fixed right-8 top-8 z-30 flex items-center gap-1 rounded-full border-2 border-[var(--color-text-primary)] bg-[var(--color-bg-body)] p-1 shadow-lg
         max-lg:top-auto max-lg:right-4 max-lg:bottom-4
         max-sm:right-3 max-sm:bottom-3 max-sm:p-0.5"
