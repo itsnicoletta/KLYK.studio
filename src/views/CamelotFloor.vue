@@ -1,15 +1,35 @@
 <script setup>
+import { onMounted, ref } from 'vue'
 import wheelGuide from '../data/projectsAssets/camelot-floor-2.png'
 import settings from '../data/projectsAssets/camelot-floor-3.png'
+import CamelotFloorFooter from '../components/CamelotFloorFooter.vue'
+import { DOWNLOAD_URL, KEY_URL, SUPPORT_EMAIL, supportLink } from '../data/camelotFloor.js'
 
-// Switch to CamelotFloor-Setup.exe once the release publishes that asset.
-const DOWNLOAD_URL = 'https://github.com/itsnicoletta/camelot-floor-releases/releases/latest/download/CamelotFloor-Setup-0.9.0.exe'
-const KEY_URL = '' // Paste the Polar checkout URL here.
+const checkoutReturned = ref(false)
+const returnUrl = new URL(window.location.href)
+const hasCheckoutToken = returnUrl.searchParams.has('customer_session_token')
+
+if (hasCheckoutToken) {
+  returnUrl.searchParams.delete('customer_session_token')
+  window.history.replaceState(window.history.state, '', returnUrl)
+}
+
+onMounted(() => {
+  if (hasCheckoutToken) requestAnimationFrame(() => { checkoutReturned.value = true })
+})
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#F4F1EA] font-sans text-[#17161A]">
+  <div class="min-h-screen bg-[#F4F1EA] font-sans text-[#17161A] [--color-text-secondary:#5F5A50]">
     <main class="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 sm:pt-20 lg:px-12">
+      <div role="status">
+        <section v-if="checkoutReturned" class="mb-8 grid justify-items-start gap-3 rounded-2xl border border-[#DCD6C9] bg-[#FFFDF8] p-5 sm:p-6">
+          <p class="font-display text-2xl font-semibold">You're in. Your key is on its way.</p>
+          <p>Check your email for your Camelot Floor licence key (it starts with CF-). Download the app, open it and paste the key when it asks.</p>
+          <a class="action primary-action" :href="DOWNLOAD_URL">Download for Windows</a>
+          <p class="text-sm text-[#5F5A50]">No email after a few minutes? Check spam, or <a :href="supportLink" class="underline">write to us</a></p>
+        </section>
+      </div>
       <header class="grid items-center gap-8 lg:grid-cols-[5fr_7fr] lg:gap-10">
         <div>
           <p class="mb-4 text-sm font-semibold text-[#5F5A50]">By NPF · for DJs</p>
@@ -22,6 +42,7 @@ const KEY_URL = '' // Paste the Polar checkout URL here.
           </div>
           <p class="mt-3 text-sm text-[#5F5A50] lg:hidden">Camelot Floor runs on Windows. Open this page on your PC to download.</p>
           <p class="mt-3 text-sm text-[#5F5A50]">Free during the beta · Windows 10 and 11 · 80 MB</p>
+          <p class="mt-3 text-sm text-[#5F5A50]">By getting a key you agree to our <a class="underline" href="/camelot-floor/privacy">Privacy policy</a>.</p>
           <p v-if="!KEY_URL" class="mt-2 text-sm text-[#5F5A50]">Free key checkout is currently unavailable.</p>
         </div>
         <img class="screenshot" src="/images/camelot-floor-1.png" width="2400" height="1350" fetchpriority="high" alt="Camelot Floor app with five dance floor states and the Camelot wheel" />
@@ -59,8 +80,16 @@ const KEY_URL = '' // Paste the Polar checkout URL here.
           <li>The app updates itself when a new version is out.</li>
         </ol>
       </section>
+      <section class="section">
+        <h2 class="section-title">Help</h2>
+        <p>
+          Something not working, or an idea? Write to us:
+          <a v-if="supportLink" :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a>
+          <span v-else>{{ SUPPORT_EMAIL }}</span>
+        </p>
+      </section>
     </main>
-    <footer class="border-t border-[#DCD6C9] px-5 py-6 text-center text-sm text-[#5F5A50]">Camelot Floor · by NPF · Beta</footer>
+    <CamelotFloorFooter />
   </div>
 </template>
 

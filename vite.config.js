@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [vue()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'camelot-floor.html'],
+      input: ['index.html', 'camelot-floor.html', 'camelot-floor/privacy.html'],
     },
   },
 })
