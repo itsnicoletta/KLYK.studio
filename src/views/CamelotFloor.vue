@@ -9,15 +9,16 @@ const trialButtonLabel = `Try it free for ${TRIAL_DAYS} days`
 
 const checkoutReturned = ref(false)
 const returnUrl = new URL(window.location.href)
-const hasCheckoutToken = returnUrl.searchParams.has('customer_session_token')
+const checkoutParams = ['customer_session_token', 'checkout_id']
+const hasCheckoutReturn = checkoutParams.some((param) => returnUrl.searchParams.has(param))
 
-if (hasCheckoutToken) {
-  returnUrl.searchParams.delete('customer_session_token')
+if (hasCheckoutReturn) {
+  checkoutParams.forEach((param) => returnUrl.searchParams.delete(param))
   window.history.replaceState(window.history.state, '', returnUrl)
 }
 
 onMounted(() => {
-  if (hasCheckoutToken) requestAnimationFrame(() => { checkoutReturned.value = true })
+  if (hasCheckoutReturn) requestAnimationFrame(() => { checkoutReturned.value = true })
 })
 </script>
 
