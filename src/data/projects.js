@@ -108,11 +108,28 @@ import img16_1 from './projectsAssets/project16_1.webp'
 import img16_2 from './projectsAssets/project16_2.webp'
 import img16_3 from './projectsAssets/project16_3.webp'
 import vid16 from './projectsAssets/project16_video.webm'
+import camelotWheelGuide from './projectsAssets/camelot-floor-2.png'
+import camelotSettings from './projectsAssets/camelot-floor-3.png'
 
 
 
 
 export const projects = [
+    {
+        id: 17,
+        slug: 'camelot-floor',
+        title: 'Camelot Floor',
+        H2: 'Product design and development for a Windows app that helps DJs mix in key and respond to the dance floor.',
+        year: '2026',
+        shortDescription: 'A Windows app that turns the mood of the dance floor into Camelot wheel recommendations.',
+        description: 'I designed and built Camelot Floor around a decision DJs make throughout a set: which key should I mix into next, given how the floor feels? The interface starts with five floor states. Once the DJ picks one, the wheel highlights two suggested keys alongside the other compatible options, so the next move is visible at a glance.',
+        secondDescription: 'I paired the wheel with a guide that explains what each jump does musically. The app can follow rekordbox or listen to the computer’s audio to recognise the key, display Camelot or traditional notation, and keep a phone view in sync over Wi-Fi. The result is a Windows beta that helps DJs practise harmonic mixing and make their own choices during a set.',
+        skills: ['Product Design', 'UX/UI Design', 'Interaction Design', 'App Development', 'Windows Desktop App'],
+        coverImage: '/images/camelot-floor-1.png',
+        galleryImages: [camelotWheelGuide, camelotSettings],
+        link: '/camelot-floor',
+        buttonLabel: 'Go to the download page',
+    },
     {
         id: 16,
         slug: 'the-secret-garden-ux-ui-onboarding-frontend-application',

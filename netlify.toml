@@ -47,6 +47,11 @@
   force = true
 
 [[redirects]]
+  from = "/camelot-floor"
+  to = "/camelot-floor.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

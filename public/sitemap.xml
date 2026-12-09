@@ -308,4 +308,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/atlas-pro-social-media-management-content-strategy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/atlas-pro-social-media-management-content-strategy" />
   </url>
+  <url>
+    <loc>https://klyk.studio/camelot-floor</loc>
+  </url>
+  <url>
+    <loc>https://klyk.studio/it/progetti/camelot-floor</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/camelot-floor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/camelot-floor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/camelot-floor" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/en/projects/camelot-floor</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/camelot-floor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/camelot-floor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/camelot-floor" />
+  </url>
 </urlset>

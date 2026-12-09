@@ -301,7 +301,15 @@ export function getProjects(locale) {
   return projects.map((project) => ({
     ...project,
     shortDescription: project.shortDescription,
-    ...(project.slug === "the-secret-garden-ux-ui-onboarding-frontend-application"
+    ...(project.slug === "camelot-floor"
+      ? {
+          H2: "Progettazione e sviluppo di un’app Windows per DJ, pensata per mixare in tonalità seguendo l’energia della pista.",
+          shortDescription: "Un’app Windows che traduce l’energia della pista in suggerimenti sulla ruota di Camelot.",
+          description: "Ho progettato e sviluppato Camelot Floor a partire da una domanda che torna durante un set: in quale tonalità conviene passare, visto come sta rispondendo la pista? L’interfaccia parte da cinque stati della pista. Dopo la scelta, la ruota evidenzia due tonalità consigliate e mostra le altre compatibili, così il DJ può valutare la prossima transizione a colpo d’occhio.",
+          secondDescription: "Ho affiancato alla ruota una guida che spiega l’effetto musicale di ogni passaggio. L’app può seguire rekordbox o ascoltare l’audio del computer per riconoscere la tonalità, mostrare la notazione Camelot o quella classica e sincronizzare una vista sul telefono via Wi-Fi. Il risultato è una beta per Windows con cui allenare l’orecchio e scegliere come proseguire durante un set.",
+          buttonLabel: "Vai alla pagina di download",
+        }
+      : project.slug === "the-secret-garden-ux-ui-onboarding-frontend-application"
       ? {
           H2: "Case study UX/UI e front-end implementation focalizzato su onboarding, user journey e primi momenti di una desktop experience.",
           shortDescription:
