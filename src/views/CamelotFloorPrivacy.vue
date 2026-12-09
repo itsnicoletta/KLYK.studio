@@ -1,9 +1,8 @@
 <script setup>
 import CamelotFloorFooter from '../components/CamelotFloorFooter.vue'
-import { SUPPORT_EMAIL, supportLink } from '../data/camelotFloor.js'
+import { BUSINESS_DETAILS, SUPPORT_EMAIL, supportLink } from '../data/camelotFloor.js'
 
 const lastUpdated = '9 December 2026'
-const controller = 'Nicoletta Pelosi · P. IVA 04827180987, Verolanuova (BS), Italia'
 </script>
 
 <template>
@@ -17,7 +16,7 @@ const controller = 'Nicoletta Pelosi · P. IVA 04827180987, Verolanuova (BS), It
 
       <div class="space-y-5">
         <p>
-          <strong>Who we are.</strong> Camelot Floor is made by NPF ({{ controller }}).
+          <strong>Who we are.</strong> Camelot Floor is made by NPF ({{ BUSINESS_DETAILS }}).
           For anything about your data, write to
           <a :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a>.
           We are the data controller for the data described here, except where we say Polar or GitHub act on their own behalf.

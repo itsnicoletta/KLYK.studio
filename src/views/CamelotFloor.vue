@@ -3,7 +3,9 @@ import { onMounted, ref } from 'vue'
 import wheelGuide from '../data/projectsAssets/camelot-floor-2.png'
 import settings from '../data/projectsAssets/camelot-floor-3.png'
 import CamelotFloorFooter from '../components/CamelotFloorFooter.vue'
-import { ACCOUNT_URL, DOWNLOAD_URL, KEY_URL, PRICE, SUPPORT_EMAIL, supportLink } from '../data/camelotFloor.js'
+import { ACCOUNT_URL, DOWNLOAD_URL, KEY_URL, PRICE, SUPPORT_EMAIL, TRIAL, TRIAL_DAYS, supportLink } from '../data/camelotFloor.js'
+
+const trialButtonLabel = `Try it free for ${TRIAL_DAYS} days`
 
 const checkoutReturned = ref(false)
 const returnUrl = new URL(window.location.href)
@@ -28,6 +30,7 @@ onMounted(() => {
           <p>Check your email for your Camelot Floor licence key (it starts with CF-). Download the app, open it and paste the key when it asks.</p>
           <a class="action primary-action" :href="DOWNLOAD_URL">Download for Windows</a>
           <p class="text-sm text-[#5F5A50]">No email after a few minutes? Check spam, or <a :href="supportLink" class="underline">write to us</a></p>
+          <p class="text-sm text-[#5F5A50]"><a href="/camelot-floor/terms" class="underline">Terms</a> · <a href="/camelot-floor/privacy" class="underline">Privacy</a></p>
         </section>
       </div>
       <header class="grid items-center gap-8 lg:grid-cols-[5fr_7fr] lg:gap-10">
@@ -37,10 +40,10 @@ onMounted(() => {
           <p class="mt-5 max-w-md text-lg leading-relaxed sm:text-xl">Tell it how the floor feels. The Camelot wheel shows which key to mix into next.</p>
           <div class="mt-7 flex flex-wrap items-start gap-3">
             <a class="action primary-action" :href="DOWNLOAD_URL">Download for Windows</a>
-            <a class="action hover:bg-[#FFFDF8]" :href="KEY_URL" target="_blank" rel="noopener">Get Camelot Floor · {{ PRICE }}</a>
+            <a class="action hover:bg-[#FFFDF8]" :href="KEY_URL" target="_blank" rel="noopener">{{ trialButtonLabel }}</a>
           </div>
           <p class="mt-3 text-sm text-[#5F5A50] lg:hidden">Camelot Floor runs on Windows. Open this page on your PC to download.</p>
-          <p class="mt-3 text-sm text-[#5F5A50]">{{ PRICE }} · Windows 10 and 11 · 80 MB · Cancel anytime</p>
+          <p class="mt-3 text-sm text-[#5F5A50]">{{ TRIAL }}, then {{ PRICE }} · Windows 10 and 11 · 80 MB · Cancel anytime</p>
           <p class="mt-3 text-sm text-[#5F5A50]">By getting Camelot Floor you agree to our <a class="underline" href="/camelot-floor/privacy">Privacy policy</a>.</p>
         </div>
         <img class="screenshot" src="/images/camelot-floor-1.png" width="2400" height="1350" fetchpriority="high" alt="Camelot Floor app with five dance floor states and the Camelot wheel" />
@@ -74,7 +77,7 @@ onMounted(() => {
         <ol class="list-decimal space-y-3 pl-5 leading-relaxed">
           <li>Click <strong>Download for Windows</strong> and open the file.</li>
           <li>Windows may say "Windows protected your PC". The app isn't signed yet: click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-          <li>Click <strong>Get Camelot Floor</strong>, check out (got a beta code? enter it there), and paste the licence key into the app when it asks.</li>
+          <li>Click <strong>{{ trialButtonLabel }}</strong>, check out (no charge during the trial; got a beta code? enter it there), and paste the licence key into the app when it asks.</li>
           <li>The app updates itself when a new version is out.</li>
         </ol>
         <p class="mt-4 text-sm text-[#5F5A50]">Beta tester? Use your code at checkout: your first year is free.</p>
@@ -82,11 +85,13 @@ onMounted(() => {
       <section class="section">
         <h2 class="section-title">Help</h2>
         <ul class="mb-5 grid gap-3 leading-relaxed">
+          <li><strong>How does the trial work?</strong> You get your key right away and use the app for {{ TRIAL_DAYS }} days. If you cancel before the trial ends, you pay nothing; otherwise it renews at {{ PRICE }}.</li>
           <li><strong>What do I get?</strong> All features and every update while your subscription is active, on up to 3 computers.</li>
           <li><strong>What happens if I cancel?</strong> The app keeps working until the end of the year you paid for, then it asks for an active licence.</li>
           <li><strong>Manage or cancel:</strong> <a :href="ACCOUNT_URL" class="underline">Manage my subscription</a></li>
           <li><strong>Works offline?</strong> Yes. It checks the licence when it can reach the internet, and keeps working for up to 30 days without a connection.</li>
         </ul>
+        <p class="mb-3"><a href="/camelot-floor/terms" class="underline">Terms</a> · <a href="/camelot-floor/privacy" class="underline">Privacy</a></p>
         <p>
           Something not working, or an idea? Write to us:
           <a :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a>
