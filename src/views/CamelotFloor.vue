@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import wheelGuide from '../data/projectsAssets/camelot-floor-2.png'
 import settings from '../data/projectsAssets/camelot-floor-3.png'
 import CamelotFloorFooter from '../components/CamelotFloorFooter.vue'
@@ -8,6 +8,9 @@ import { ACCOUNT_URL, DOWNLOAD_URL, KEY_URL, PRICE, SUPPORT_EMAIL, TRIAL, TRIAL_
 const trialButtonLabel = `Try it free for ${TRIAL_DAYS} days`
 
 const checkoutReturned = ref(false)
+const checkoutFlag = 'cf_checkout_done'
+const checkoutCookie = `${checkoutFlag}=1`
+const cookieScope = `Path=/camelot-floor; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
 const returnUrl = new URL(window.location.href)
 const checkoutParams = ['customer_session_token', 'checkout_id']
 const hasCheckoutReturn = checkoutParams.some((param) => returnUrl.searchParams.has(param))
@@ -15,10 +18,41 @@ const hasCheckoutReturn = checkoutParams.some((param) => returnUrl.searchParams.
 if (hasCheckoutReturn) {
   checkoutParams.forEach((param) => returnUrl.searchParams.delete(param))
   window.history.replaceState(window.history.state, '', returnUrl)
+  // Session storage is tab-scoped. The session cookie shares only the flag.
+  document.cookie = `${checkoutCookie}; ${cookieScope}`
+}
+
+function updateCheckoutBanner(visible) {
+  checkoutReturned.value = visible
+  try {
+    if (visible) sessionStorage.setItem(checkoutFlag, '1')
+    else sessionStorage.removeItem(checkoutFlag)
+  } catch {
+    // The banner still works when storage is disabled.
+  }
+}
+
+function syncCheckoutBanner() {
+  updateCheckoutBanner(document.cookie.split('; ').includes(checkoutCookie))
+}
+
+function dismissCheckoutBanner() {
+  document.cookie = `${checkoutFlag}=; Max-Age=0; ${cookieScope}`
+  updateCheckoutBanner(false)
 }
 
 onMounted(() => {
-  if (hasCheckoutReturn) requestAnimationFrame(() => { checkoutReturned.value = true })
+  requestAnimationFrame(() => {
+    if (hasCheckoutReturn) updateCheckoutBanner(true)
+    else syncCheckoutBanner()
+  })
+  window.addEventListener('focus', syncCheckoutBanner)
+  window.addEventListener('pageshow', syncCheckoutBanner)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('focus', syncCheckoutBanner)
+  window.removeEventListener('pageshow', syncCheckoutBanner)
 })
 </script>
 
@@ -27,7 +61,10 @@ onMounted(() => {
     <main class="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 sm:pt-20 lg:px-12">
       <div role="status">
         <section v-if="checkoutReturned" class="mb-8 grid justify-items-start gap-3 rounded-2xl border border-[#DCD6C9] bg-[#FFFDF8] p-5 sm:p-6">
-          <p class="font-display text-2xl font-semibold">You're in. Your key is on its way.</p>
+          <div class="flex w-full items-start justify-between gap-3">
+            <p class="font-display text-2xl font-semibold">You're in. Your key is on its way.</p>
+            <button type="button" aria-label="Dismiss checkout confirmation" class="grid size-11 shrink-0 place-items-center rounded-full text-2xl hover:bg-[#F4F1EA] focus-visible:outline-2 focus-visible:outline-offset-2" @click="dismissCheckoutBanner">×</button>
+          </div>
           <p>Check your email for your Camelot Floor licence key (it starts with CF-). Download the app, open it and paste the key when it asks.</p>
           <a class="action primary-action" :href="DOWNLOAD_URL">Download for Windows</a>
           <p class="text-sm text-[#5F5A50]">No email after a few minutes? Check spam, or <a :href="supportLink" class="underline">write to us</a></p>
@@ -47,7 +84,7 @@ onMounted(() => {
           <p class="mt-3 text-sm text-[#5F5A50]">{{ TRIAL }}, then {{ PRICE }} · Windows 10 and 11 · 80 MB · Cancel anytime</p>
           <p class="mt-3 text-sm text-[#5F5A50]">By getting Camelot Floor you agree to our <a class="underline" href="/camelot-floor/privacy">Privacy policy</a>.</p>
         </div>
-        <img class="screenshot" src="/images/camelot-floor-1.png" width="2400" height="1350" fetchpriority="high" alt="Camelot Floor app with five dance floor states and the Camelot wheel" />
+        <img class="screenshot" src="/images/camelot-floor-1.png?v=2" width="2400" height="1350" fetchpriority="high" alt="Camelot Floor app with five dance floor states and the Camelot wheel" />
       </header>
 
       <section class="section">
