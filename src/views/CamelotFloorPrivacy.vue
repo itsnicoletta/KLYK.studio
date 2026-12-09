@@ -19,7 +19,7 @@ const controller = 'Nicoletta Pelosi · P. IVA 04827180987, Verolanuova (BS), It
         <p>
           <strong>Who we are.</strong> Camelot Floor is made by NPF ({{ controller }}).
           For anything about your data, write to
-          <a v-if="supportLink" :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a><span v-else>{{ SUPPORT_EMAIL }}</span>.
+          <a :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a>.
           We are the data controller for the data described here, except where we say Polar or GitHub act on their own behalf.
         </p>
 
@@ -36,7 +36,7 @@ const controller = 'Nicoletta Pelosi · P. IVA 04827180987, Verolanuova (BS), It
         <p><strong>Who else receives it.</strong> Polar (checkout, licences, payments, taxes) and GitHub (downloads and updates). Both may process data outside the European Economic Area under their own safeguards, such as the European Commission's standard contractual clauses. We don't sell your data or share it with anyone else.</p>
         <p>
           <strong>Your rights.</strong> You can ask to access, correct, delete or export your data, to restrict or object to its processing, and to withdraw consent at any time, by writing to
-          <a v-if="supportLink" :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a><span v-else>{{ SUPPORT_EMAIL }}</span>.
+          <a :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a>.
           You can also complain to your data protection authority; in Italy that's the Garante per la protezione dei dati personali (garanteprivacy.it).
         </p>
         <p><strong>Changes.</strong> If we change this policy, we'll update the date at the top.</p>

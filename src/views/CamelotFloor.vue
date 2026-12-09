@@ -84,8 +84,7 @@ onMounted(() => {
         <h2 class="section-title">Help</h2>
         <p>
           Something not working, or an idea? Write to us:
-          <a v-if="supportLink" :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a>
-          <span v-else>{{ SUPPORT_EMAIL }}</span>
+          <a :href="supportLink" class="underline">{{ SUPPORT_EMAIL }}</a>
         </p>
       </section>
     </main>

@@ -2,6 +2,4 @@ export const DOWNLOAD_URL = 'https://github.com/itsnicoletta/camelot-floor-relea
 export const KEY_URL = 'https://buy.polar.sh/polar_cl_t9TrdYcTZQQo0AzMhjvBy8BFx16yApv4qM2mv2T9n5B'
 export const SUPPORT_EMAIL = 'klyk.studio@gmail.com'
 
-export const supportLink = SUPPORT_EMAIL === '<SUPPORT_EMAIL>'
-  ? undefined
-  : `mailto:${SUPPORT_EMAIL}?subject=Camelot%20Floor%20support`
+export const supportLink = `mailto:${SUPPORT_EMAIL}?subject=Camelot%20Floor%20support`
