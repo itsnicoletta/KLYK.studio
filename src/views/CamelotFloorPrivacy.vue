@@ -1,4 +1,14 @@
 <script setup>
+import { useSeo } from '../utils/seo.js'
+
+useSeo({
+  title: 'Camelot Floor – Privacy policy | KLYK Studio',
+  description: 'Privacy policy for Camelot Floor, the Windows Camelot wheel mixing app for DJs by NPF.',
+  path: '/camelot-floor/privacy',
+  lang: 'en',
+})
+useHead({ meta: [{ name: 'theme-color', content: '#F4F1EA' }] })
+
 import CamelotFloorFooter from '../components/CamelotFloorFooter.vue'
 import { BUSINESS_DETAILS, SUPPORT_EMAIL, supportLink } from '../data/camelotFloor.js'
 

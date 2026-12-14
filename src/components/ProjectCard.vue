@@ -3,7 +3,7 @@
            w-11/12 sm:w-4/5 md:w-3/5
            aspect-[4/5] sm:aspect-[3/4] md:aspect-[16/10] lg:aspect-[16/8]">
     <router-link :to="localizedPath(locale, 'projectDetail', { slug })" class="block w-full h-full">
-      <img :src="image" :alt="`Anteprima del progetto ${title} realizzato da KLYK Studio`" class="absolute inset-0 w-full h-full object-cover rounded-4xl transition-all duration-700
+      <img :src="image" :alt="t('common.projectPreview') + ' ' + title" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover rounded-4xl transition-all duration-700
                brightness-40
                [@media(hover:hover)]:brightness-80
                [@media(hover:hover)]:group-hover:brightness-40" />

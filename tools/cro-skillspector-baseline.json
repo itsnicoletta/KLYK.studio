@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "scanner_version": "2.13.7",
+  "rules": [],
+  "fingerprints": [
+    {
+      "hash": "sha256:dc9808e3d932632b787f024e200f5113fe89f08e384d6a2f4165e616a50673f1",
+      "rule_id": "EA3",
+      "file": "scripts/screen-counts.mjs",
+      "reason": "MIT warranty disclaimer in screen-counts.mjs. License text is not an agent instruction."
+    }
+  ]
+}

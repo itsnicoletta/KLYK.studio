@@ -1,12 +1,12 @@
 import { computed } from "vue";
-import { useHead } from "@unhead/vue";
 
 export const SITE_URL = "https://klyk.studio";
 export const SITE_NAME = "KLYK Studio";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/cover.jpg`;
+export const STUDIO_ID = `${SITE_URL}/#studio`;
+export const FOUNDER_ID = `${SITE_URL}/#nicoletta-pelosi`;
 
 const sameAs = [
-  "https://www.linkedin.com/in/nicoletta-pelosi/",
   "https://www.instagram.com/klyk.studio/",
   "https://www.behance.net/klykstudio",
 ];
@@ -14,17 +14,19 @@ const sameAs = [
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": STUDIO_ID,
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/favicon_klyk.svg`,
   image: DEFAULT_OG_IMAGE,
-  description:
-    "KLYK Studio realizza branding, siti web, UX/UI, e-commerce, CMS, social media, digital marketing e SEO per aziende e professionisti.",
+  founder: { "@id": FOUNDER_ID },
   telephone: "+39 334 119 59 25",
-  email: "mailto:klyk.studio@gmail.com",
+  email: "klyk.studio@gmail.com",
   sameAs,
   areaServed: ["Brescia", "Cremona", "Bergamo", "Milano", "Verona", "Italia", "Europa"],
   knowsAbout: [
+    "Digital Product Design",
+    "Application Development",
     "Branding",
     "Web Design",
     "Web Development",
@@ -78,7 +80,12 @@ export function useSeo(options) {
         { name: "robots", content: seo.robots || "index,follow" },
         { property: "og:site_name", content: SITE_NAME },
         { property: "og:locale", content: seo.lang === "en" ? "en_US" : "it_IT" },
-        { property: "og:locale:alternate", content: seo.lang === "en" ? "it_IT" : "en_US" },
+        ...(seo.alternates || [])
+          .filter(({ hreflang }) => hreflang !== seo.lang && (hreflang === "it" || hreflang === "en"))
+          .map(({ hreflang }) => ({
+            property: "og:locale:alternate",
+            content: hreflang === "en" ? "en_US" : "it_IT",
+          })),
         { property: "og:title", content: seo.ogTitle || seo.title },
         { property: "og:description", content: seo.ogDescription || seo.description },
         { property: "og:url", content: seo.canonical },
@@ -102,7 +109,7 @@ export function useSeo(options) {
       ],
       script: seo.schemas.map((schema) => ({
         type: "application/ld+json",
-        children: JSON.stringify(schema),
+        innerHTML: JSON.stringify(schema).replaceAll("<", "\\u003c"),
       })),
     };
   });

@@ -1,3 +1,14 @@
+[build]
+  command = "npm run generate"
+  publish = ".output/public"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+
 [[redirects]]
   from = "https://www.klyk.studio/*"
   to = "https://klyk.studio/:splat"
@@ -29,6 +40,24 @@
   force = true
 
 [[redirects]]
+  from = "/it/servizi/frontend-development-webflow"
+  to = "/it/servizi/web-development-cms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/services/frontend-development-webflow"
+  to = "/en/services/web-development-cms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/frontend-development-webflow"
+  to = "/it/servizi/web-development-cms"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/services/*"
   to = "/it/servizi/:splat"
   status = 301
@@ -47,21 +76,28 @@
   force = true
 
 [[redirects]]
-  from = "/camelot-floor"
-  to = "/camelot-floor.html"
-  status = 200
+  from = "/"
+  to = "/it/"
+  status = 301
+  force = true
 
 [[redirects]]
-  from = "/camelot-floor/privacy"
-  to = "/camelot-floor/privacy.html"
-  status = 200
+  from = "/projects/*"
+  to = "/it/progetti/:splat"
+  status = 301
+  force = true
 
 [[redirects]]
-  from = "/camelot-floor/terms"
-  to = "/camelot-floor/terms.html"
-  status = 200
+  from = "/camelot-floor.html"
+  to = "/camelot-floor"
+  status = 301
 
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/camelot-floor/privacy.html"
+  to = "/camelot-floor/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/camelot-floor/terms.html"
+  to = "/camelot-floor/terms"
+  status = 301

@@ -1,65 +1,94 @@
 import services1 from '../data/servicesAssets/services1.webp';
 import services2 from '../data/servicesAssets/services2.webp';
 import services3 from '../data/servicesAssets/services3.webp';
+import service6 from '../data/servicesAssets/service6.webp';
 
 
 
 export const services = [
     {
+        id: 4,
+        slug: 'app-digital-products',
+        title: 'Apps & Digital Products',
+        subtitle: 'Web apps, desktop apps and tools for your team.',
+        description: 'I design and build apps around the job they need to do. That might mean giving a team one place to manage work spread across spreadsheets, or helping new users complete their first task in an existing app.',
+        bullets: [
+            'User flows and interface design',
+            'Clickable prototypes',
+            'Web and desktop development',
+        ],
+        client: 'I can help you build a first version or improve a specific part of an app, such as onboarding or the screens people use most.',
+        image: service6,
+    },
+    {
         id: 1,
         slug: 'ux-research-prototyping',
         title: 'UX Research & Prototyping',
-        subtitle: 'Understanding user needs to create intuitive designs.',
-        description: 'We conduct thorough user research to gather insights and inform design decisions. Our prototyping process allows us to test and refine concepts, ensuring a user-centered approach that enhances usability and engagement.',
+        subtitle: 'Find where people get stuck and test a different flow.',
+        description: 'I use interviews and surveys to understand how people do a task today. Then I sketch a different flow and build a clickable prototype you can try before development.',
         bullets: [
             'User Interviews & Surveys',
             'Workflow Analysis & User Journeys',
             'Wireframing & Interactive Prototypes',
         ],
-        client: 'For startups and established businesses looking to improve user experience and engagement through research-driven design.',
+        client: 'For teams planning a new feature or reworking a difficult part of an existing product.',
         image: services1,
     },
     {
         id: 2,
         slug: 'landing-pages-3d-web-experiences',
         title: 'Landing Pages & 3D Experiences',
-        subtitle: 'Crafting visually stunning and interactive web experiences that converts and engage users.',   
-        description: 'We specialize in creating immersive landing pages and 3D web experiences that captivate audiences. By integrating cutting-edge technologies and design principles, we deliver engaging digital environments that leave a lasting impression.',
+        subtitle: 'Landing pages for launches, bookings and campaigns.',
+        description: 'I design the page around the action you want visitors to take, such as booking a table or signing up. I can add 3D or WebGL when visitors need to explore an object or an environment.',
         bullets: [
             'Custom 3D Modeling & Animation',
             'Interactive WebGL Experiences',
             'Responsive & Performance-Optimized Design',
         ], 
-        client: 'For businesses seeking to create impactful online presences with advanced visual and interactive elements.',
+        client: 'For teams launching a product, running a campaign or showing something visitors can explore in 3D.',
         image: services2,
     },
     {
         id: 3,
-        slug: 'frontend-development-webflow',
-        title: 'Frontend Development & Webflow',
-        subtitle: 'Building responsive and dynamic websites with modern frontend technologies.',
-        description: 'Our frontend development services focus on creating responsive, fast, and user-friendly websites. We utilize vue.js and tailwind plus backend options for the client to manage the site in autonomy and we use modern frameworks and tools, including Webflow, to deliver high-quality web solutions that meet the unique needs of our clients.',
+        slug: 'web-development-cms',
+        title: 'Custom Web Development & CMS',
+        subtitle: 'Websites you can update yourself.',
+        description: 'I build custom websites in code with Vue and Nuxt. If your team needs to publish updates, I set up a CMS for the content you edit, such as services, opening hours or portfolio projects.',
         bullets: [  
             'Custom Website Development',
-            'Webflow Design & Implementation',
-            'Performance Optimization & SEO Best Practices',
+            'CMS Setup',
+            'Performance & Technical SEO',
         ],
-        client: 'For businesses and individuals looking to establish or enhance their online presence with professional web development services.',
+        client: 'For businesses and independent professionals launching a site or replacing one that’s hard to update.',
         image: services3,
     },
 ];
 
 import services4 from '../data/servicesAssets/services4.webp'
 import services5 from '../data/servicesAssets/services5.webp'
+import service7 from './servicesAssets/service7.webp'
 
 export const otherServices = [
+    {
+        id: 3,
+        slug: 'social-media-content-marketing',
+        title: 'Social Media & Content Marketing',
+        subtitle: 'Social media management, copy and photo shoots.',
+        description: 'I plan the calendar and write the copy. I work with a professional photographer to produce content for posts, carousels and reels.',
+        metaDescription: 'Social media management and content production with a professional photographer. Choose a package of 8, 12 or 20 pieces of content.',
+        bullets: ['8, 12 or 20 pieces of content', 'Content calendar and copy', 'Professional photography'],
+        client: 'For businesses and organisations that want a regular social presence and original photos of their work.',
+        image: service7,
+        caseStudySlug: 'atlas-pro-social-media-management-content-strategy',
+        caseStudyLabel: 'See the Atlas Pro case study',
+    },
     {
         id: 1,
         slug: 'brand-identity-graphic-design',
         title: 'Brand Identity & Graphic Design',
         subtitle: 'Creating visually cohesive brand identities that resonate with your audience.',
         description:
-            'We create cohesive brand identities and graphic designs that effectively communicate your brand’s message and values through visual storytelling and archetypes. From logos to marketing materials, we ensure consistency across all visual elements.',
+            'I design logos, choose colours and type, and put the rules in a brand guide. I can also apply the identity to print materials, your website and social graphics.',
         bullets: [
             'Logo Design & Brand Guidelines',
             'Marketing Collateral & Print Design',
@@ -72,10 +101,10 @@ export const otherServices = [
     {
         id: 2,
         slug: 'digital-project-consultation-and-support-in-development',
-        title: "Have an Idea? Let's Talk!",
-        subtitle: "We're here to help bring your digital projects to life.",
+        title: 'Digital Project Consulting',
+        subtitle: 'Plan the next release or get help with work already underway.',
         description:
-            "Whether you have a clear vision or just a spark of an idea, we'd love to hear from you. Our team is ready to collaborate and provide expert guidance to turn your concepts into reality. Let's discuss how we can work together to create something amazing.",
+            'I can help you decide what goes into a first release or take on part of a project already underway, from reworking screens to building components.',
         bullets: [
             'Project Consultation & Ideation',
             'Custom Solutions Tailored to Your Needs',

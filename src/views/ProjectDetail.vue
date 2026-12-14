@@ -1,6 +1,7 @@
 <template>
   <Navbar />
 
+  <main>
   <!-- HERO -->
   <section :class="sectionPad" class="w-full">
     <section
@@ -76,6 +77,7 @@
       <video
         v-if="project.video"
         :src="project.video"
+        :poster="project.coverImage"
         autoplay
         loop
         muted
@@ -86,7 +88,7 @@
         v-else
         :src="project.coverImage"
         class="w-full h-full object-cover rounded-4xl aspect-video"
-        :alt="`Homepage del progetto ${project.title} progettata da KLYK Studio`"
+        :alt="t('common.projectPreview') + ' ' + project.title"
       />
     </div>
   </section>
@@ -152,6 +154,8 @@
         >
           <img
             :src="image"
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover rounded-4xl transition-all duration-700 ease-in-out will-change-transform"
             :class="index === slideIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02] pointer-events-none'"
             alt=""
@@ -234,9 +238,10 @@
     </div>
   </section>
 
-  <teleport to="body">
+  </main>
+
+  <teleport v-if="lightboxOpen" to="body">
     <div
-      v-if="lightboxOpen"
       class="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center px-6 py-8 max-sm:px-4"
       @click="closeLightbox"
     >
@@ -295,8 +300,7 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount, ref, nextTick } from "vue";
-import { useRoute } from "vue-router";
-import { absoluteUrl, breadcrumbSchema, useSeo } from "../utils/seo.js";
+import { absoluteUrl, breadcrumbSchema, STUDIO_ID, useSeo } from "../utils/seo.js";
 import { getProjects, localizedPath, useI18n } from "../i18n";
 
 import Navbar from "../components/Navbar.vue";
@@ -310,13 +314,14 @@ gsap.registerPlugin(ScrollTrigger);
 const route = useRoute();
 const { locale, t } = useI18n();
 const project = getProjects(locale.value).find((p) => p.slug === route.params.slug);
+if (!project) {
+    throw createError({ statusCode: 404, statusMessage: "Project not found", fatal: true });
+}
 
-const seoDescription = project
-    ? `Scopri come KLYK Studio ha progettato ${project.skills.slice(0, 3).join(", ")} per ${project.title}, migliorando identita digitale, chiarezza e usabilita.`
-    : "Case study KLYK Studio dedicato a branding, web design, UX/UI e soluzioni digitali per aziende e professionisti.";
+const seoDescription = project.shortDescription || project.H2;
 
 useSeo(() => ({
-    title: project ? `${project.title} | Case Study KLYK Studio` : "Case Study | KLYK Studio",
+    title: `${project.title} | ${t("common.projectStudy")} | KLYK Studio`,
     description: seoDescription,
     path: localizedPath(locale.value, "projectDetail", { slug: route.params.slug }),
     lang: locale.value,
@@ -327,18 +332,15 @@ useSeo(() => ({
         { hreflang: "x-default", path: localizedPath("it", "projectDetail", { slug: route.params.slug }) },
     ],
     schemas: [
-        project && {
+        {
             "@context": "https://schema.org",
             "@type": "CreativeWork",
             name: project.title,
             url: absoluteUrl(localizedPath(locale.value, "projectDetail", { slug: project.slug })),
             image: absoluteUrl(project.coverImage),
             description: seoDescription,
-            creator: {
-                "@type": "Organization",
-                name: "KLYK Studio",
-                url: "https://klyk.studio/",
-            },
+            inLanguage: locale.value,
+            creator: { "@id": STUDIO_ID },
         },
         breadcrumbSchema([
             { name: t("common.home"), path: localizedPath(locale.value, "home") },

@@ -1,20 +1,16 @@
 import { computed } from "vue";
-import { useRoute, useRouter } from "vue-router";
 import { projects } from "../data/projects.js";
+import { findServicePackage } from "../data/servicePackages.js";
 import { services, otherServices } from "../data/services.js";
 
-export const locales = ["it", "en"];
-export const defaultLocale = "it";
+import { defaultLocale, locales, localizedPath } from "./paths.js";
 
-export const pagePaths = {
-  home: { it: "", en: "" },
-  projects: { it: "progetti", en: "projects" },
-  about: { it: "chi-siamo", en: "about" },
-  contacts: { it: "contatti", en: "contact" },
-  quickAudit: { it: "audit-sito-brand", en: "website-brand-audit" },
-  services: { it: "servizi", en: "services" },
-  otherServices: { it: "servizi-extra", en: "additional-services" },
-  projectDetail: { it: "progetti", en: "projects" },
+export { localizedPath } from "./paths.js";
+
+const socialRates = {
+  "social-8": { monthlyEuro: 577.5, posts: 5, carousels: 2, reels: 1, campaigns: 0, report: false },
+  "social-12": { monthlyEuro: 885.5, posts: 6, carousels: 4, reels: 2, campaigns: 1, report: true },
+  "social-20": { monthlyEuro: 1501.5, posts: 10, carousels: 6, reels: 4, campaigns: 2, report: true },
 };
 
 export const messages = {
@@ -35,37 +31,100 @@ export const messages = {
       prev: "Immagine precedente",
       next: "Immagine successiva",
       lightboxHint: "Clicca fuori o premi Esc per chiudere",
-      discoverMore: "Scopri di piu",
+      discoverMore: "Scopri di più",
+      projectPreview: "Anteprima del progetto",
+      projectStudy: "Caso studio",
     },
     home: {
-      usp: "Digital Design Studio per brand e aziende",
-      hero: "KLYK Studio realizza branding, siti web, UX/UI, e-commerce, CMS, social media, digital marketing e SEO per aziende, professionisti, startup e PMI.",
-      why: "Strategia, identita e sviluppo per dare forma al tuo progetto digitale.",
-      projects: "Progetti selezionati di branding, web design e UX/UI.",
+      usp: "App, prodotti digitali e identità visive",
+      hero: "Sono Nicoletta. Progetto e sviluppo app web e desktop, da strumenti interni per piccoli team a prodotti che puoi scaricare. Realizzo anche siti web e identità visive.",
+      why: "Design e sviluppo per app, siti e brand",
+      projects: "Progetti selezionati",
+    },
+    packages: {
+      title: "Pacchetti per il tuo progetto",
+      intro: "Una pagina per il lancio, un sito da aggiornare in autonomia o una prima versione della tua app. Ti preparo un preventivo in base a cosa serve al progetto.",
+      contact: "Chiedi un preventivo",
+      selected: "Hai selezionato il pacchetto",
+      plans: [
+        {
+          id: "base",
+          name: "Base",
+          outcome: "Una landing page pronta al lancio",
+          description: "Per presentare un servizio, raccogliere richieste o promuovere un evento.",
+          includes: ["Design e sviluppo di una pagina responsive", "Modulo contatti o link di prenotazione", "Titolo e descrizione per i motori di ricerca"],
+        },
+        {
+          id: "team",
+          name: "Team",
+          outcome: "Un sito che il tuo team può aggiornare",
+          description: "Per chi ha più pagine da pubblicare e contenuti che cambiano nel tempo.",
+          includes: ["Struttura e design delle pagine principali", "Sviluppo del sito e configurazione del CMS", "Guida per aggiornare testi e immagini"],
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          outcome: "Una prima versione della tua app",
+          description: "Per trasformare un’idea in un’app web o desktop da far provare alle persone che la useranno.",
+          includes: ["Flussi principali e prototipo cliccabile", "Sviluppo delle funzioni concordate", "Test dei flussi e consegna della prima versione"],
+        },
+      ],
+    },
+    servicePage: {
+      overview: "Come lavoro",
+      includes: "Cosa include",
+      related: "Altri servizi",
+      viewPackages: "Vedi pacchetti e prezzi",
+      viewQuotePackages: "Vedi i pacchetti",
+    },
+    socialPackages: {
+      title: "Pacchetti social",
+      intro: "Tre pacchetti mensili. Piano editoriale, testi e fotografo professionista inclusi.",
+      priceFrom: "Da",
+      period: "/ mese",
+      recommended: "Consigliato",
+      notesTitle: "Da sapere",
+      notes: ["Il budget pubblicitario su Meta resta a parte.", "Confermo prezzo e sessioni fotografiche nel preventivo."],
+      customTitle: "Ti servono solo reel o un mix diverso?",
+      customText: "Dimmi quali contenuti ti servono e con che frequenza. Ti preparo un preventivo su misura.",
+      customCta: "Chiedi un preventivo su misura",
+      labels: { posts: "Post statici", carousels: "Caroselli", reels: "Reel", campaigns: "Campagne Meta gestite", report: "Report mensile", yes: "Sì", no: "No" },
+      plans: [
+        { id: "social-8", name: "Base", outcome: "8 contenuti", description: "Per far conoscere un servizio o un prodotto." },
+        { id: "social-12", name: "Team", outcome: "12 contenuti", description: "Per alternare servizi, dietro le quinte e novità." },
+        { id: "social-20", name: "Pro", outcome: "20 contenuti", description: "Per seguire un lancio o più campagne insieme." },
+      ],
+    },
+    appService: {
+      processTitle: "Come lavoro sulla tua app",
+      steps: [
+        { title: "Definisco il flusso", text: "Partiamo da un compito preciso. Per esempio, creare un progetto e assegnargli le prime attività. Da lì capiamo quali schermate servono nella prima versione." },
+        { title: "Preparo un prototipo", text: "Con un prototipo cliccabile puoi provare il percorso, valutare le schermate e capire dove le persone esitano prima di passare allo sviluppo." },
+        { title: "Sviluppo una versione da provare", text: "Porto il flusso nel browser o in un’app desktop. Sulla prima versione puoi raccogliere riscontri e decidere quali parti migliorare." },
+      ],
+      workTitle: "Tre app che ho progettato",
+      examples: {
+        "camelot-floor": "Un’app Windows per DJ. Scegli come sta rispondendo la pista e la ruota di Camelot suggerisce le tonalità per il prossimo mix.",
+        "noboard-local-first-task-management-desktop-app": "Un’app desktop in fase di test per organizzare clienti, progetti e attività. Conserva i dati sul dispositivo e puoi usarla senza account.",
+        "the-secret-garden-ux-ui-onboarding-frontend-application": "Un progetto su come si comincia a usare un’app. Ho progettato i primi passaggi e li ho sviluppati in una versione portatile per Windows.",
+      },
+      contact: "Parliamo della tua app",
+      seoDescription: "Progetto e sviluppo app web, app desktop e strumenti interni. Scopri come lavoro su flussi, prototipi e prime versioni, con tre progetti di KLYK Studio.",
     },
     about: {
-      eyebrow: "Chi e KLYK Studio",
       h1: "Nicoletta Pelosi, founder di KLYK Studio",
-      intro: "Sono founder di KLYK Studio, un digital design studio che unisce branding, UX/UI, sviluppo web e strategia digitale per aziende e professionisti.",
-      who: "Chi sono",
-      how: "Come lavora lo studio",
-      partnership: "Partnership con The Froggy Studio",
-      supportTitle: "Ti serve supporto su design, brand o sviluppo?",
-      supportText: "Questi sono i servizi principali con cui aiutiamo brand, aziende e professionisti a lanciare, migliorare e far crescere progetti digitali.",
-      contact: "Contatti",
-      partnershipText1: "Collaboro anche con The Froggy Studio, dove sono partner. E una relazione costruita su fiducia, visione condivisa e competenze creative complementari.",
-      partnershipText2: "Scambiamo clienti, opinioni e competenze, lavorando su direzioni creative, esperienze digitali e storytelling visivo. Questa collaborazione crea un ponte tra Italia e Sri Lanka.",
-      partnershipText3: "Per KLYK Studio significa restare aperti, connessi e internazionali, mantenendo comunque un approccio diretto e curato in ogni progetto.",
-      directionTitle: "Direzione Design",
-      directionText: "Sistemi UI, storytelling visivo, ritmo di layout e interfacce riconoscibili senza perdere chiarezza.",
-      buildTitle: "Sviluppo Web",
-      buildText: "Sviluppo Vue, componenti strutturati e siti pensati per essere eleganti in movimento e solidi in produzione.",
-      supportCardTitle: "Supporto Continuativo",
-      supportCardText: "Sistemi flessibili, comunicazione chiara e soluzioni pratiche per far crescere il progetto nel tempo.",
+      intro: "Progetto e sviluppo app web e desktop, siti con CMS e identità visive. Lavoro dalla provincia di Brescia con aziende e team indipendenti.",
+      portraitAlt: "Ritratto di Nicoletta Pelosi",
+      contact: "Parliamo del tuo progetto",
+      workTitle: "Come posso aiutarti",
+      workText: "Se hai in mente un’app, posso seguirla dal prototipo alla prima versione. Lavoro anche su singole parti di un progetto, come le schermate di onboarding, il CMS di un sito o il calendario dei contenuti social.",
+      projectsTitle: "Prodotti e collaborazioni",
+      camelot: "Ho progettato e sviluppato un’app Windows che aiuta i DJ a scegliere la tonalità del prossimo mix.",
+      partnershipText: "Sono partner di The Froggy Studio, in Sri Lanka. Collaboriamo su direzione artistica, siti web e comunicazione visiva.",
     },
     contacts: {
       h1: "Parliamo del tuo progetto",
-      intro: "KLYK Studio ascolta nuove idee, collaborazioni e percorsi digitali continuativi. Scrivici per branding, siti web, UX/UI, social media e strategie digitali.",
+      intro: "Hai in mente un’app, un sito o un’identità visiva? Raccontami cosa vorresti realizzare. Se hai già un sito o un prototipo, puoi mandarmi il link.",
       name: "Nome",
       email: "Email",
       message: "Messaggio",
@@ -103,14 +162,14 @@ export const messages = {
       notForYouItems: ["Vuoi subito un redesign completo.", "Non prevedi di implementare miglioramenti."],
     },
     seo: {
-      homeTitle: "KLYK Studio | Branding, Web Design e Digital Marketing",
-      homeDescription: "KLYK Studio realizza branding, siti web, UX/UI, social media e strategie digitali per aziende e professionisti a Brescia e in tutta Italia.",
-      projectsTitle: "Progetti di Branding, Web Design e UX/UI | KLYK Studio",
-      projectsDescription: "Scopri i progetti KLYK Studio: branding, siti web, e-commerce, UX/UI, social media e soluzioni digitali per aziende e professionisti.",
+      homeTitle: "KLYK Studio | App, prodotti digitali e branding",
+      homeDescription: "Nicoletta Pelosi progetta e sviluppa app web e desktop, prodotti digitali, siti web e identità visive. KLYK Studio ha base a Brescia e lavora in tutta Italia.",
+      projectsTitle: "Progetti di app, siti e branding | KLYK Studio",
+      projectsDescription: "I progetti di Nicoletta Pelosi per KLYK Studio. Esplora app come Camelot Floor e NoBoard, siti web e progetti di identità visiva.",
       contactsTitle: "Contatta KLYK Studio | Parliamo del tuo progetto",
-      contactsDescription: "Contatta KLYK Studio per branding, siti web, UX/UI, social media, digital marketing e collaborazioni continuative in Italia e in Europa.",
+      contactsDescription: "Scrivi a Nicoletta Pelosi per un’app, un sito web, un’identità visiva o per migliorare un prodotto esistente.",
       aboutTitle: "Nicoletta Pelosi | Founder di KLYK Studio",
-      aboutDescription: "Conosci Nicoletta Pelosi, founder di KLYK Studio, e l'approccio dello studio a branding, UX/UI, sviluppo web e strategia digitale.",
+      aboutDescription: "Nicoletta Pelosi, founder di KLYK Studio, progetta e sviluppa app web e desktop, siti con CMS e identità visive dalla provincia di Brescia.",
       auditTitle: "Audit Sito Web e Brand | KLYK Studio",
       auditDescription: "Prenota un audit del tuo sito o brand e ricevi indicazioni concrete su UX, identita, contenuti, performance e opportunita di crescita.",
     },
@@ -133,36 +192,99 @@ export const messages = {
       next: "Next image",
       lightboxHint: "Click outside or press Esc to close",
       discoverMore: "Discover more",
+      projectPreview: "Project preview for",
+      projectStudy: "Case Study",
     },
     home: {
-      usp: "Digital Design Studio for brands and companies",
-      hero: "KLYK Studio creates branding, websites, UX/UI, e-commerce, CMS, social media, digital marketing and SEO for companies, professionals, startups and SMEs.",
-      why: "Strategy, identity and development to shape your digital project.",
-      projects: "Selected branding, web design and UX/UI projects.",
+      usp: "Apps, digital products and brand identities",
+      hero: "I’m Nicoletta. I design and build web and desktop apps, from internal tools for small teams to products you can download. I also make websites and design brand identities.",
+      why: "Design and development for apps, websites and brands",
+      projects: "Selected work",
+    },
+    servicePage: {
+      overview: "How I work",
+      includes: "What’s included",
+      related: "Other services",
+      viewPackages: "See packages and prices",
+      viewQuotePackages: "See project packages",
+    },
+    socialPackages: {
+      title: "Social media packages",
+      intro: "Three monthly packages. A content calendar, copy and a professional photographer are included.",
+      priceFrom: "From",
+      period: "/ month",
+      recommended: "Recommended",
+      notesTitle: "Good to know",
+      notes: ["Meta ad spend is separate.", "I confirm the price and photo sessions in your quote."],
+      customTitle: "Need reels only or a different mix?",
+      customText: "Tell me what you need and how often. I’ll put together a quote for your project.",
+      customCta: "Request a custom quote",
+      labels: { posts: "Static posts", carousels: "Carousels", reels: "Reels", campaigns: "Managed Meta campaigns", report: "Monthly report", yes: "Yes", no: "No" },
+      plans: [
+        { id: "social-8", name: "Base", outcome: "8 pieces of content", description: "Introduce one service or product." },
+        { id: "social-12", name: "Team", outcome: "12 pieces of content", description: "Mix service highlights, behind-the-scenes posts and news." },
+        { id: "social-20", name: "Pro", outcome: "20 pieces of content", description: "Cover a launch or run several campaigns at once." },
+      ],
+    },
+    packages: {
+      title: "Packages for your project",
+      intro: "A landing page for launch, a website your team can update, or a first version of your app. I’ll quote for the work your project needs.",
+      contact: "Request a quote",
+      selected: "You selected",
+      plans: [
+        {
+          id: "base",
+          name: "Base",
+          outcome: "A landing page ready to launch",
+          description: "Introduce a service, collect enquiries or promote an event.",
+          includes: ["Design and development of one responsive page", "Contact form or booking link", "Page title and description for search engines"],
+        },
+        {
+          id: "team",
+          name: "Team",
+          outcome: "A website your team can update",
+          description: "For teams with several pages to publish and content that changes over time.",
+          includes: ["Structure and design for your main pages", "Website development and CMS setup", "A guide to updating text and images"],
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          outcome: "A first version of your app",
+          description: "Turn an idea into a web or desktop app your intended users can try.",
+          includes: ["Core user flows and a clickable prototype", "Development of the features we agree on", "Testing of core flows and handover of the first release"],
+        },
+      ],
+    },
+    appService: {
+      processTitle: "How I work on your app",
+      steps: [
+        { title: "Map the flow", text: "We start with a task, such as creating a project and adding its first tasks. That tells us which screens the first release needs." },
+        { title: "Build a clickable prototype", text: "You can try the flow, review the screens and see where people hesitate before I start development." },
+        { title: "Build a version you can try", text: "I build the flow as a web or desktop app. You can try the first release, gather feedback and decide which parts to improve." },
+      ],
+      workTitle: "Three apps I’ve designed",
+      examples: {
+        "camelot-floor": "A Windows app for DJs. Pick how the dance floor feels and the Camelot wheel suggests keys for your next mix.",
+        "noboard-local-first-task-management-desktop-app": "A desktop app in testing for managing clients, projects and tasks. It stores data on your device and works without an account.",
+        "the-secret-garden-ux-ui-onboarding-frontend-application": "A project about getting started with an app. I designed the first steps and built them into a portable Windows app.",
+      },
+      contact: "Let’s talk about your app",
+      seoDescription: "I design and build web apps, desktop apps and internal tools. See how I work on user flows, prototypes and first releases, with three KLYK Studio projects.",
     },
     about: {
-      eyebrow: "About KLYK Studio",
       h1: "Nicoletta Pelosi, founder of KLYK Studio",
-      intro: "I am the founder of KLYK Studio, a digital design studio combining branding, UX/UI, web development and digital strategy for companies and professionals.",
-      who: "Who I Am",
-      how: "How The Studio Works",
-      partnership: "The Froggy Studio partnership",
-      supportTitle: "Need support on brand, design or development?",
-      supportText: "These are the core services we use to help brands, companies and professionals launch, improve and grow digital projects.",
-      contact: "Contact",
-      partnershipText1: "I also collaborate with The Froggy Studio, where I am a partner. It is a relationship built on trust, shared perspective and complementary creative skills.",
-      partnershipText2: "We exchange clients, opinions and creative expertise, working across design direction, digital experiences and visual storytelling. That collaboration creates a bridge between Italy and Sri Lanka.",
-      partnershipText3: "For KLYK Studio, this means staying open, connected and internationally minded while keeping a direct and carefully crafted approach to every project.",
-      directionTitle: "Design Direction",
-      directionText: "UI systems, visual storytelling, layout rhythm and interfaces that feel distinctive without losing clarity.",
-      buildTitle: "Web Development",
-      buildText: "Vue-based development, structured components and websites designed to be elegant in motion and solid in production.",
-      supportCardTitle: "Long-Term Support",
-      supportCardText: "Flexible systems, clear communication and practical solutions that help clients grow their project over time.",
+      intro: "I design and build web and desktop apps, websites with a CMS and brand identities. I work with businesses and independent teams from the province of Brescia, Italy.",
+      portraitAlt: "Portrait of Nicoletta Pelosi",
+      contact: "Let’s talk about your project",
+      workTitle: "How I can help",
+      workText: "I can take an app from prototype to first release. I also work on specific parts of a project, such as onboarding screens, a website CMS or a social media calendar.",
+      projectsTitle: "Products and collaborations",
+      camelot: "I designed and built a Windows app that helps DJs pick a key for their next mix.",
+      partnershipText: "I’m a partner at The Froggy Studio in Sri Lanka. We collaborate on art direction, websites and visual communication.",
     },
     contacts: {
       h1: "Let's talk about your project",
-      intro: "KLYK Studio is open to new ideas, collaborations and ongoing digital support. Write to us for branding, websites, UX/UI, social media and digital strategy.",
+      intro: "Planning an app, a website or a brand identity? Tell me what you’d like to make. If you have a site or prototype already, send me the link.",
       name: "Name",
       email: "Email",
       message: "Message",
@@ -200,14 +322,14 @@ export const messages = {
       notForYouItems: ["You want a full redesign immediately.", "You are not planning to implement improvements."],
     },
     seo: {
-      homeTitle: "KLYK Studio | Branding, Web Design and Digital Marketing",
-      homeDescription: "KLYK Studio creates branding, websites, UX/UI, social media and digital strategies for companies and professionals in Italy and Europe.",
-      projectsTitle: "Branding, Web Design and UX/UI Projects | KLYK Studio",
-      projectsDescription: "Explore KLYK Studio projects: branding, websites, e-commerce, UX/UI, social media and digital solutions for companies and professionals.",
+      homeTitle: "KLYK Studio | Apps, Digital Products and Branding",
+      homeDescription: "Nicoletta Pelosi designs and builds web apps, desktop apps, websites and brand identities. KLYK Studio is based in Italy and works across Europe.",
+      projectsTitle: "App, Website and Branding Projects | KLYK Studio",
+      projectsDescription: "Nicoletta Pelosi’s work at KLYK Studio. Explore apps including Camelot Floor and NoBoard, alongside websites and brand identity projects.",
       contactsTitle: "Contact KLYK Studio | Let's Talk About Your Project",
-      contactsDescription: "Contact KLYK Studio for branding, websites, UX/UI, social media, digital marketing and ongoing collaborations in Italy and Europe.",
+      contactsDescription: "Contact Nicoletta Pelosi about an app, website or brand identity, or to discuss changes to an existing product.",
       aboutTitle: "Nicoletta Pelosi | Founder of KLYK Studio",
-      aboutDescription: "Meet Nicoletta Pelosi, founder of KLYK Studio, and discover the studio approach to branding, UX/UI, web development and digital strategy.",
+      aboutDescription: "Nicoletta Pelosi, founder of KLYK Studio in Brescia, Italy, designs and builds web and desktop apps, websites with a CMS and brand identities.",
       auditTitle: "Website and Brand Audit | KLYK Studio",
       auditDescription: "Book an audit for your website or brand and get practical guidance on UX, identity, content, performance and growth opportunities.",
     },
@@ -218,13 +340,33 @@ export function getLocaleFromRoute(route) {
   return route.meta?.locale || (locales.includes(route.params.locale) ? route.params.locale : defaultLocale);
 }
 
-export function localizedPath(locale, page, params = {}) {
-  const segment = pagePaths[page]?.[locale] ?? "";
-  const base = `/${locale}${segment ? `/${segment}` : ""}`;
-  if (page === "projectDetail") return `${base}/${params.slug}`;
-  if (page === "services") return `${base}/${params.slug}`;
-  if (page === "otherServices") return `${base}/${params.slug}`;
-  return `${base}/`;
+export function findPackage(locale, id) {
+  const { packages, socialPackages } = messages[locale];
+  return [...packages.plans, ...socialPackages.plans].find((plan) => plan.id === id)
+    || findServicePackage(locale, id);
+}
+
+export function getSocialPricing(locale) {
+  const copy = messages[locale].socialPackages;
+  const { labels } = copy;
+
+  return {
+    ...copy,
+    plans: copy.plans.map((plan) => {
+      const { monthlyEuro, posts, carousels, reels, campaigns, report } = socialRates[plan.id];
+      return {
+        ...plan,
+        monthlyEuro,
+        details: [
+          { label: labels.posts, value: posts },
+          { label: labels.carousels, value: carousels },
+          { label: labels.reels, value: reels },
+          { label: labels.campaigns, value: campaigns || labels.no },
+          { label: labels.report, value: report ? labels.yes : labels.no },
+        ],
+      };
+    }),
+  };
 }
 
 export function useI18n() {
@@ -234,10 +376,11 @@ export function useI18n() {
   const t = (path) => path.split(".").reduce((acc, key) => acc?.[key], messages[locale.value]) || path;
 
   function switchLocale(targetLocale) {
-    localStorage.setItem("klyk-locale", targetLocale);
     const page = route.meta.page || "home";
     const slug = route.params.slug;
-    router.push(localizedPath(targetLocale, page, slug ? { slug } : {}));
+    const path = localizedPath(targetLocale, page, slug ? { slug } : {});
+    const selectedPlan = page === "contacts" && findPackage(locale.value, route.query.package);
+    router.push(selectedPlan ? { path, query: { package: route.query.package } } : path);
   }
 
   return { locale, t, switchLocale };
@@ -246,26 +389,33 @@ export function useI18n() {
 export function getServices(locale) {
   const translated = {
     it: {
+      "app-digital-products": {
+        title: "App e prodotti digitali",
+        subtitle: "App web, app desktop e strumenti per il tuo team.",
+        description: "Per progettare un’app parto da un compito concreto. Per un team può voler dire riunire il lavoro sparso tra più fogli di calcolo. In un’app esistente posso rivedere i primi passaggi per aiutare chi la apre a completare la sua prima attività.",
+        bullets: ["Flussi e interfacce", "Prototipi cliccabili", "Sviluppo web e desktop"],
+        client: "Posso aiutarti a costruire una prima versione o a migliorare una parte dell’app, come i primi passaggi dopo l’accesso o le schermate più usate.",
+      },
       "ux-research-prototyping": {
         title: "UX Research e Prototipazione",
-        subtitle: "Analisi dei bisogni reali per progettare esperienze intuitive.",
-        description: "Conduciamo ricerca utenti, wireframe e prototipi interattivi per validare idee, ridurre incertezze e migliorare usabilita e chiarezza dei prodotti digitali.",
+        subtitle: "Capire dove le persone si bloccano e provare un percorso diverso.",
+        description: "Con interviste e questionari ricostruisco come le persone svolgono un compito. Poi disegno un percorso alternativo e preparo un prototipo cliccabile da provare prima dello sviluppo.",
         bullets: ["Interviste e survey", "User journey e flussi", "Wireframe e prototipi interattivi"],
-        client: "Per startup e aziende che vogliono migliorare esperienza utente, chiarezza e conversioni con un approccio basato sulla ricerca.",
+        client: "Per chi sta progettando una nuova funzione o vuole rivedere un passaggio difficile in un prodotto esistente.",
       },
       "landing-pages-3d-web-experiences": {
         title: "Landing Page ed Esperienze 3D",
-        subtitle: "Esperienze web immersive, responsive e orientate alla conversione.",
-        description: "Progettiamo landing page, interfacce interattive e contenuti 3D per creare una presenza digitale memorabile senza perdere chiarezza, performance e obiettivi di business.",
+        subtitle: "Landing page per lanci, prenotazioni e campagne.",
+        description: "Progetto la pagina attorno all’azione che vuoi far compiere, come prenotare un tavolo o iscriversi. Posso usare il 3D o WebGL per far esplorare un oggetto o un ambiente.",
         bullets: ["Modellazione e animazioni 3D", "Esperienze WebGL interattive", "Design responsive e ottimizzato"],
-        client: "Per aziende che vogliono una presenza online distintiva con contenuti visuali e interattivi evoluti.",
+        client: "Per chi lancia un prodotto, prepara una campagna o vuole mostrare qualcosa da esplorare in 3D.",
       },
-      "frontend-development-webflow": {
-        title: "Sviluppo Web, CMS e Webflow",
-        subtitle: "Siti responsive, veloci e gestibili con stack moderni.",
-        description: "Sviluppiamo siti web professionali con Vue, Tailwind, Webflow e soluzioni CMS per dare ai clienti autonomia nella gestione dei contenuti e una base tecnica solida.",
-        bullets: ["Sviluppo siti custom", "Webflow e CMS", "Performance e SEO tecnico"],
-        client: "Per aziende e professionisti che vogliono lanciare o migliorare un sito web professionale, chiaro e facile da gestire.",
+      "web-development-cms": {
+        title: "Sviluppo web su misura e CMS",
+        subtitle: "Siti che puoi aggiornare in autonomia.",
+        description: "Sviluppo siti su misura in codice con Vue e Nuxt. Se il tuo team deve pubblicare aggiornamenti, configuro un CMS per i contenuti che modificate, come servizi, orari o progetti.",
+        bullets: ["Sviluppo siti su misura", "Configurazione CMS", "Performance e SEO tecnico"],
+        client: "Per aziende e professionisti che vogliono pubblicare un sito o sostituirne uno difficile da aggiornare.",
       },
     },
     en: {},
@@ -276,19 +426,28 @@ export function getServices(locale) {
 export function getOtherServices(locale) {
   const translated = {
     it: {
+      "social-media-content-marketing": {
+        title: "Social media e content marketing",
+        subtitle: "Gestione social, testi e shooting fotografici.",
+        description: "Preparo il calendario e scrivo i testi. Con un fotografo professionista produco contenuti per post, caroselli e reel.",
+        metaDescription: "Gestione social e produzione di contenuti con un fotografo professionista. Scegli un pacchetto da 8, 12 o 20 contenuti.",
+        bullets: ["8, 12 o 20 contenuti", "Piano editoriale e testi", "Fotografia professionale"],
+        client: "Per aziende e associazioni che vogliono pubblicare con regolarità e raccontare il proprio lavoro con foto originali.",
+        caseStudyLabel: "Leggi il caso studio di Atlas Pro",
+      },
       "brand-identity-graphic-design": {
         title: "Brand Identity e Graphic Design",
-        subtitle: "Identita visive coerenti, riconoscibili e facili da usare.",
-        description: "Creiamo identita visive, logo, linee guida, materiali grafici e asset digitali per comunicare valori, tono e personalita del brand in modo coerente.",
+        subtitle: "Logo, colori e tipografia con indicazioni per usarli.",
+        description: "Disegno il logo, scelgo colori e tipografia e raccolgo le indicazioni in una guida. Posso applicare l’identità a materiali stampati, al sito e alle grafiche per i social.",
         bullets: ["Logo e brand guidelines", "Materiali marketing e stampa", "Asset social e digitali"],
-        client: "Per aziende e professionisti che vogliono creare o rinnovare la propria identita visiva.",
+        client: "Per aziende e professionisti che vogliono creare o rinnovare la propria identità visiva.",
       },
       "digital-project-consultation-and-support-in-development": {
         title: "Consulenza e Supporto Digitale",
-        subtitle: "Supporto continuativo per dare direzione e concretezza ai progetti.",
-        description: "Ti aiutiamo a chiarire priorita, definire soluzioni digitali e portare avanti il progetto con consulenza, sviluppo, design e supporto operativo continuativo.",
+        subtitle: "Definire la prossima versione o portare avanti il lavoro in corso.",
+        description: "Ti aiuto a decidere cosa entra nella prima versione o a seguire una parte di un progetto in corso, dalla revisione delle schermate allo sviluppo dei componenti.",
         bullets: ["Consulenza e ideazione", "Soluzioni su misura", "Supporto continuativo"],
-        client: "Per chi ha un'idea digitale e cerca una guida professionale per trasformarla in un progetto concreto.",
+        client: "Per chi ha un’idea da definire o cerca supporto su un progetto già avviato.",
       },
     },
     en: {},
@@ -296,11 +455,68 @@ export function getOtherServices(locale) {
   return otherServices.map((service) => ({ ...service, ...(translated[locale]?.[service.slug] || service) }));
 }
 
+const italianProjectDetails = {
+  "the-ring-experience-vue-sanity-jewellery-workshop-website": {
+    shortDescription: "Sito in Vue 3 per i laboratori di gioielleria di The Ring Experience in Sri Lanka, con gestione dei contenuti in Sanity.",
+    description: "Ho progettato e sviluppato il sito per presentare i formati dei laboratori di gioielleria, dove i partecipanti realizzano un gioiello a mano. Il sito aiuta a capire cosa cambia da un’esperienza all’altra.",
+    secondDescription: "In Sanity il team può aggiornare foto, disponibilità e pietre, oltre a pubblicare o nascondere le sezioni del sito.",
+  },
+  "the-froggy-studio-sri-lanka-creative-website": {
+    shortDescription: "Sito di lancio per The Froggy Studio, studio creativo in Sri Lanka che lavora su direzione artistica, web design e motion graphics.",
+    description: "Ho lavorato alla direzione visiva di un sito che presenta i servizi di The Froggy Studio a chi cerca uno studio creativo in Sri Lanka.",
+    secondDescription: "Le pagine usano un impianto editoriale per mostrare il lavoro e presentare i servizi. Le motion graphics fanno parte della direzione creativa dello studio.",
+  },
+  "lost-in-light-immersive-experience": {
+    shortDescription: "Esperienza web in Vue, Spline e WebGL sull’alternanza tra luce e buio, con scene 3D e suoni ambientali.",
+    description: "In Lost in Light esplori ambienti che cambiano mentre ti muovi. Le scene usano luce, buio e movimento per raccontare il passaggio da uno spazio all’altro.",
+    secondDescription: "Ho modellato le scene in Spline e le ho integrate in Vue. Il suono ambientale cambia tra gli spazi.",
+  },
+  "polaroid-webflow-interactive-gallery": {
+    shortDescription: "Galleria interattiva in Webflow ispirata alle foto Polaroid, con una griglia responsive e animazioni sulle immagini.",
+    description: "Ho ricreato una parete di fotografie in Webflow. Le card sembrano stampe sparse, ma seguono una griglia che si adatta alla larghezza dello schermo.",
+    secondDescription: "Le foto si inclinano o cambiano scala quando interagisci con la galleria, riprendendo il gesto di spostare una stampa.",
+  },
+  "focusflow-vue-tailwind-firebase-app": {
+    shortDescription: "App web per sessioni di concentrazione, obiettivi e note, realizzata con Vue, Tailwind e Firebase.",
+    description: "In FocusFlow pro puoi avviare sessioni di concentrazione, segnare obiettivi e prendere appunti. La dashboard raccoglie i progressi e i giorni consecutivi di attività.",
+    secondDescription: "Ho usato Vue e Tailwind per l’interfaccia. Firebase gestisce l’accesso tramite Google e la memorizzazione dei dati.",
+  },
+  "brand-identity-design-for-fire-starter-company": {
+    shortDescription: "Identità visiva e materiali di comunicazione per Focum, marchio di accendifuoco pensati anche per feste e glamping.",
+    description: "Per Focum ho lavorato a logo, colori, tipografia, fotografia e materiali di comunicazione. L’identità riprende la fiamma e il movimento.",
+    secondDescription: "La direzione visiva colloca il prodotto in contesti d’uso come feste all’aperto e glamping.",
+  },
+  "a-tavola-editorial-ui": {
+    shortDescription: "Concept UI per A Tavola, rivista di cucina digitale con tre pagine pensate per scoprire e leggere contenuti brevi.",
+    description: "Ho progettato la home, una pagina tematica e una pagina articolo. Le card modulari e i titoli ben distinti aiutano a trovare un contenuto a colpo d’occhio.",
+    secondDescription: "Il progetto usa spazi ampi, forme arrotondate e contrasti morbidi per accompagnare la lettura.",
+  },
+  "remarkable-seamless-configurator": {
+    shortDescription: "Concept UI per un configuratore reMarkable con scelta guidata di Marker e Folio e riepilogo sempre visibile.",
+    description: "Ho diviso la scelta degli accessori in passaggi. Puoi scegliere il Marker, poi il Folio, e rivedere la configurazione prima di concludere.",
+    secondDescription: "Ho provato diverse disposizioni mantenendo le immagini del prodotto al centro e i comandi di navigazione nella stessa posizione.",
+  },
+  "paper-museum-responsive-ui-prototype": {
+    shortDescription: "Prototipo responsive per il Museo della Carta con pagine dedicate al museo, alle mostre e alla Valle delle Cartiere.",
+    description: "Ho progettato un prototipo per desktop e mobile con una struttura editoriale. Le sezioni aiutano a esplorare il museo, le mostre e la Valle delle Cartiere.",
+    secondDescription: "Il prototipo comprende anche fondazione, blog e contatti. Tipografia e spaziature distinguono i contenuti editoriali dalle informazioni per la visita.",
+  },
+  "jewellery-newsletter-design": {
+    shortDescription: "Concept di newsletter promozionale per un marchio di gioielli, con griglia prodotti e sezioni riutilizzabili.",
+    description: "Ho progettato una newsletter con un’offerta in apertura e una griglia di prodotti con prezzo promozionale e link d’acquisto.",
+    secondDescription: "Ho tenuto semplici tipografia e spaziature per ridurre i problemi di resa nei client email. I blocchi possono essere riordinati in altre campagne.",
+  },
+  "know-education-activities-platform": {
+    shortDescription: "Concept UX/UI per KNOW, piattaforma che aiuta i docenti a trovare e organizzare attività per le scuole medie e superiori.",
+    description: "Ho progettato una dashboard per consultare i progetti, coordinare il calendario e gestire le attività didattiche.",
+    secondDescription: "Il prototipo include la creazione guidata dei progetti, notifiche e raccolta di feedback. Le sfide assegnano punti alle attività degli studenti.",
+  },
+};
+
 export function getProjects(locale) {
   if (locale === "en") return projects;
   return projects.map((project) => ({
     ...project,
-    shortDescription: project.shortDescription,
     ...(project.slug === "camelot-floor"
       ? {
           H2: "Progettazione e sviluppo di un’app Windows per DJ, pensata per mixare in tonalità seguendo l’energia della pista.",
@@ -353,10 +569,9 @@ export function getProjects(locale) {
             "La comunicazione si e sviluppata in tre fasi: Reconnect, per riattivare profilo e community; Summer Campaign, dedicata alla promozione dei campi estivi; Follow-up, per copertura live e comunicazione post-attivita. Dal 17 marzo all'11 luglio 2026 sono stati pubblicati 29 contenuti Instagram. Il progetto ha generato 85.314 visualizzazioni, 47.541 account raggiunti, 1.239 interazioni e 83 nuovi follower. Meta Insights ha registrato anche 79.200 visualizzazioni, 32.700 account raggiunti, circa 1.000 interazioni, 556 click e 468 visite al profilo tra il 16 aprile e il 14 luglio 2026.",
           buttonLabel: "Vedi profilo Instagram",
         }
-      : {
-          H2: `Case study KLYK Studio su ${project.skills.slice(0, 3).join(", ")} per ${project.title}.`,
-          description: `Questo case study presenta il lavoro svolto da KLYK Studio per ${project.title}, con attenzione a identita digitale, chiarezza dei contenuti, UX/UI e sviluppo di una presenza online coerente con gli obiettivi del progetto.`,
-          secondDescription: `Il progetto e stato strutturato per rendere l'esperienza piu chiara, riconoscibile e facile da esplorare. Nomi, clienti e tecnologie restano invariati, mentre descrizione, approccio e benefici sono presentati in italiano.`,
+      : italianProjectDetails[project.slug] && {
+          H2: italianProjectDetails[project.slug].shortDescription,
+          ...italianProjectDetails[project.slug],
         }),
   }));
 }

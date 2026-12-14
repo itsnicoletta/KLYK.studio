@@ -15,13 +15,18 @@
                 <p class="text-lg text-base-300 leading-relaxed max-w-2xl max-md:text-base">
                     {{ t("contacts.intro") }}
                 </p>
+                <ClientOnly>
+                    <p v-if="selectedPackage" class="text-sm text-base-300">
+                        {{ t("packages.selected") }} <strong>{{ selectedPackage.name }} · {{ selectedPackage.outcome }}</strong>.
+                    </p>
+                </ClientOnly>
             </header>
 
             <div ref="formCardEl" class="w-full rounded-4xl border border-[var(--color-body-primary)] bg-black/20
                p-10
                max-md:p-7
                max-sm:p-5">
-                <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field"
+                <form name="contact" method="POST"
                     action="/" @submit.prevent="submitContact"
                     class="flex flex-col gap-5 max-sm:gap-4">
                     <!-- Required by Netlify -->
@@ -35,8 +40,8 @@
 
                     <div class="grid grid-cols-2 gap-5 max-md:grid-cols-1 max-md:gap-4">
                         <div class="flex flex-col gap-2">
-                            <label class="text-sm font-medium text-start">{{ t("contacts.name") }}</label>
-                            <input v-model.trim="form.name" name="name" type="text" required :placeholder="t('contacts.namePlaceholder')"
+                            <label for="contact-name" class="text-sm font-medium text-start">{{ t("contacts.name") }}</label>
+                            <input id="contact-name" v-model.trim="form.name" name="name" type="text" autocomplete="name" required :placeholder="t('contacts.namePlaceholder')"
                                 class="w-full rounded-2xl border border-[var(--color-body-primary)]
                        bg-black/10 px-4 py-3 text-base
                        max-sm:text-sm
@@ -44,8 +49,8 @@
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-sm font-medium text-start">{{ t("contacts.email") }}</label>
-                            <input v-model.trim="form.email" name="email" type="email" required
+                            <label for="contact-email" class="text-sm font-medium text-start">{{ t("contacts.email") }}</label>
+                            <input id="contact-email" v-model.trim="form.email" name="email" type="email" autocomplete="email" required
                                 placeholder="you@email.com" class="w-full rounded-2xl border border-[var(--color-body-primary)]
                        bg-black/10 px-4 py-3 text-base
                        max-sm:text-sm
@@ -54,8 +59,8 @@
                     </div>
 
                     <div class="flex flex-col gap-2">
-                        <label class="text-sm font-medium text-start">{{ t("contacts.message") }}</label>
-                        <textarea v-model.trim="form.message" name="message" rows="5" required
+                        <label for="contact-message" class="text-sm font-medium text-start">{{ t("contacts.message") }}</label>
+                        <textarea id="contact-message" v-model.trim="form.message" name="message" rows="5" required
                             :placeholder="t('contacts.messagePlaceholder')" class="w-full rounded-2xl border border-[var(--color-body-primary)]
                      bg-black/10 px-4 py-3 text-base
                      max-sm:text-sm
@@ -109,15 +114,14 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, nextTick, watch } from "vue";
-import { useRoute } from "vue-router";
+import { computed, ref, onMounted, onBeforeUnmount, nextTick, watch } from "vue";
 import gsap from "gsap";
 
 import Navbar from "../components/Navbar.vue";
 import Footer from "../components/Footer.vue";
 import Button from "../components/Button.vue";
 import { breadcrumbSchema, useSeo } from "../utils/seo.js";
-import { localizedPath, useI18n } from "../i18n";
+import { findPackage, localizedPath, useI18n } from "../i18n";
 
 /* -------------------------------------------------------------------------- */
 /* Responsive flag (max-md ~ 768)                                              */
@@ -126,6 +130,7 @@ const isMobileOrTablet = ref(false);
 let mql;
 const { locale, t } = useI18n();
 const route = useRoute();
+const selectedPackage = computed(() => findPackage(locale.value, route.query.package));
 
 function syncViewportFlag() {
     isMobileOrTablet.value = !!mql?.matches;
@@ -165,7 +170,7 @@ async function submitContact(event) {
         formData.set("submitted_at", submittedAt.value);
         formData.set("source_path", route.fullPath);
 
-        const res = await fetch("/", {
+        const res = await fetch("/forms.html", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: encode(formData),

@@ -85,7 +85,6 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import Button from "./Button.vue";
 import HamburgerToggle from "./HamburgerToggle.vue";
-import gsap from "gsap";
 import { localizedPath, useI18n } from "../i18n";
 
 const props = defineProps({
@@ -108,7 +107,7 @@ function syncViewportFlag() {
     isMobileOrTablet.value = mql.matches;
 }
 
-onMounted(() => {
+onMounted(async () => {
     mql = window.matchMedia("(max-width: 1024px)");
     syncViewportFlag();
 
@@ -116,8 +115,9 @@ onMounted(() => {
     else mql.addListener(syncViewportFlag);
 
     // ✅ anima solo se richiesto
-    if (props.animate && navbar.value) {
-        gsap.from(navbar.value, {
+    if (props.animate) {
+        const { default: gsap } = await import("gsap");
+        if (navbar.value) gsap.from(navbar.value, {
             opacity: 0,
             y: -100,
             duration: 1.2,

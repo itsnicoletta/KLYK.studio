@@ -2,24 +2,52 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import wheelGuide from '../data/projectsAssets/camelot-floor-2.png'
 import settings from '../data/projectsAssets/camelot-floor-3.png'
+import { absoluteUrl, FOUNDER_ID, useSeo } from '../utils/seo.js'
 import CamelotFloorFooter from '../components/CamelotFloorFooter.vue'
-import { ACCOUNT_URL, DOWNLOAD_URL, KEY_URL, PRICE, SUPPORT_EMAIL, TRIAL, TRIAL_DAYS, supportLink } from '../data/camelotFloor.js'
+import { ACCOUNT_URL, ANNUAL_PRICE_EUR, DOWNLOAD_URL, KEY_URL, PRICE, SUPPORT_EMAIL, TRIAL, TRIAL_DAYS, supportLink } from '../data/camelotFloor.js'
+
+const appDescription = `Camelot Floor is a Windows app for DJs. Choose how the floor feels and the Camelot wheel suggests which key to mix into next. ${TRIAL}, then ${PRICE}.`
+useSeo({
+  title: 'Camelot Floor – Camelot wheel mixing app for DJs | KLYK Studio',
+  description: appDescription,
+  path: '/camelot-floor',
+  image: '/images/camelot-floor-1.png?v=2',
+  lang: 'en',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': absoluteUrl('/camelot-floor#app'),
+    name: 'Camelot Floor',
+    url: absoluteUrl('/camelot-floor'),
+    description: appDescription,
+    operatingSystem: 'Windows 10, Windows 11',
+    applicationCategory: 'MultimediaApplication',
+    author: { '@id': FOUNDER_ID, name: 'Nicoletta Pelosi' },
+    downloadUrl: DOWNLOAD_URL,
+    offers: {
+      '@type': 'Offer',
+      url: KEY_URL,
+      price: ANNUAL_PRICE_EUR,
+      priceCurrency: 'EUR',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: ANNUAL_PRICE_EUR,
+        priceCurrency: 'EUR',
+        billingDuration: 'P1Y',
+      },
+    },
+  },
+})
+useHead({ meta: [{ name: 'referrer', content: 'no-referrer' }, { name: 'theme-color', content: '#F4F1EA' }] })
 
 const trialButtonLabel = `Try it free for ${TRIAL_DAYS} days`
 
 const checkoutReturned = ref(false)
 const checkoutFlag = 'cf_checkout_done'
 const checkoutCookie = `${checkoutFlag}=1`
-const cookieScope = `Path=/camelot-floor; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
-const returnUrl = new URL(window.location.href)
-const checkoutParams = ['customer_session_token', 'checkout_id']
-const hasCheckoutReturn = checkoutParams.some((param) => returnUrl.searchParams.has(param))
-
-if (hasCheckoutReturn) {
-  checkoutParams.forEach((param) => returnUrl.searchParams.delete(param))
-  window.history.replaceState(window.history.state, '', returnUrl)
-  // Session storage is tab-scoped. The session cookie shares only the flag.
-  document.cookie = `${checkoutCookie}; ${cookieScope}`
+function cookieScope() {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+  return `Path=/camelot-floor; SameSite=Lax${secure}`
 }
 
 function updateCheckoutBanner(visible) {
@@ -37,11 +65,21 @@ function syncCheckoutBanner() {
 }
 
 function dismissCheckoutBanner() {
-  document.cookie = `${checkoutFlag}=; Max-Age=0; ${cookieScope}`
+  document.cookie = `${checkoutFlag}=; Max-Age=0; ${cookieScope()}`
   updateCheckoutBanner(false)
 }
 
 onMounted(() => {
+  const returnUrl = new URL(window.location.href)
+  const checkoutParams = ['customer_session_token', 'checkout_id']
+  const hasCheckoutReturn = checkoutParams.some((param) => returnUrl.searchParams.has(param))
+
+  if (hasCheckoutReturn) {
+    checkoutParams.forEach((param) => returnUrl.searchParams.delete(param))
+    window.history.replaceState(window.history.state, '', returnUrl)
+    document.cookie = `${checkoutCookie}; ${cookieScope()}`
+  }
+
   requestAnimationFrame(() => {
     if (hasCheckoutReturn) updateCheckoutBanner(true)
     else syncCheckoutBanner()

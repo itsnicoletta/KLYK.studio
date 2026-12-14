@@ -87,7 +87,6 @@
                 </p>
 
                 <form class="mt-7 flex flex-col gap-5 max-sm:mt-6 max-sm:gap-4" name="quick-audit-intake" method="POST"
-                    data-netlify="true" data-netlify-honeypot="bot-field"
                     action="/" @submit.prevent="submitIntake">
                     <!-- Netlify honeypot -->
                     <input v-model="form.botField" type="text" name="bot-field" class="hidden" tabindex="-1"
@@ -216,7 +215,6 @@
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { useRoute } from 'vue-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
@@ -226,7 +224,7 @@ import Footer from '../components/Footer.vue'
 import ShaderTop from '../components/ShaderTop.vue'
 import ShaderBottom from '../components/ShaderBottom.vue'
 import Button from '../components/Button.vue'
-import { breadcrumbSchema, useSeo } from '../utils/seo.js'
+import { absoluteUrl, breadcrumbSchema, STUDIO_ID, useSeo } from '../utils/seo.js'
 import { localizedPath, useI18n } from '../i18n'
 
 const CALENDLY_URL = 'https://calendly.com/klyk-studio/quick-audit'
@@ -337,7 +335,7 @@ async function submitIntake(event) {
         formData.set('calendly_event_uri', booking.value.eventUri)
         formData.set('calendly_invitee_uri', booking.value.inviteeUri)
 
-        const res = await fetch('/', {
+        const res = await fetch('/forms.html', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: encode(formData)
@@ -452,19 +450,15 @@ useSeo(() => ({
         {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "Audit sito web e brand",
-            provider: {
-                "@type": "Organization",
-                name: "KLYK Studio",
-                url: "https://klyk.studio/",
-            },
+            name: t("audit.h1"),
+            provider: { "@id": STUDIO_ID, name: "KLYK Studio" },
             areaServed: ["Italia", "Europa"],
-            serviceType: "Website, brand and UX audit",
-            url: "https://klyk.studio/quick-audit",
+            serviceType: locale.value === "it" ? "Audit di sito web, brand e UX" : "Website, brand and UX audit",
+            url: absoluteUrl(localizedPath(locale.value, "quickAudit")),
         },
         breadcrumbSchema([
             { name: t("common.home"), path: localizedPath(locale.value, "home") },
-            { name: "Quick Audit", path: localizedPath(locale.value, "quickAudit") },
+            { name: t("audit.h1"), path: localizedPath(locale.value, "quickAudit") },
         ]),
     ],
 }));

@@ -335,7 +335,7 @@ export const projects = [
         slug: 'focusflow-vue-tailwind-firebase-app',
         title: 'FocusFlow pro',
         H2: 'A productivity web app built with Vue, Tailwind and Firebase, designed to support focus sessions and habit consistency.',
-        shortDescription: 'goals, notes and a personal dashboard with streaks, combined in a clean, login-gated experience with Google authentication.',
+        shortDescription: 'A productivity web app for focus sessions, goals and notes, with a personal dashboard that tracks streaks. Built with Vue and Firebase.',
         description: `FocusFlow pro is a productivity web application designed to help users maintain focus and build consistent habits. The app features a clean, user-friendly interface built with Vue.js and styled using Tailwind CSS. It offers functionalities such as focus sessions, goal tracking, and note-taking, all integrated into a personal dashboard that highlights user streaks and progress.`,
         secondDescription: `The application leverages Firebase for backend services, including user authentication via Google sign-in and real-time data storage. FocusFlow pro aims to provide a seamless experience that encourages users to stay on track with their productivity goals through intuitive design and reliable performance.`,
         skills: ['Vue.js', 'Tailwind CSS', 'Firebase', 'UI/UX Design'],

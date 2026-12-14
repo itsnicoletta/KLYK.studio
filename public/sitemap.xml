@@ -99,18 +99,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi/landing-pages-3d-web-experiences" />
   </url>
   <url>
-    <loc>https://klyk.studio/it/servizi/frontend-development-webflow</loc>
+    <loc>https://klyk.studio/it/servizi/web-development-cms</loc>
     <lastmod>2026-04-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi/frontend-development-webflow" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/services/frontend-development-webflow" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi/frontend-development-webflow" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi/web-development-cms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/services/web-development-cms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi/web-development-cms" />
   </url>
   <url>
-    <loc>https://klyk.studio/en/services/frontend-development-webflow</loc>
+    <loc>https://klyk.studio/en/services/web-development-cms</loc>
     <lastmod>2026-04-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi/frontend-development-webflow" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/services/frontend-development-webflow" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi/frontend-development-webflow" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi/web-development-cms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/services/web-development-cms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi/web-development-cms" />
   </url>
   <url>
     <loc>https://klyk.studio/it/servizi-extra/brand-identity-graphic-design</loc>
@@ -328,5 +328,65 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/camelot-floor" />
     <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/camelot-floor" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/camelot-floor" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/it/progetti/the-secret-garden-ux-ui-onboarding-frontend-application</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/the-secret-garden-ux-ui-onboarding-frontend-application" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/the-secret-garden-ux-ui-onboarding-frontend-application" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/the-secret-garden-ux-ui-onboarding-frontend-application" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/en/projects/the-secret-garden-ux-ui-onboarding-frontend-application</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/the-secret-garden-ux-ui-onboarding-frontend-application" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/the-secret-garden-ux-ui-onboarding-frontend-application" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/the-secret-garden-ux-ui-onboarding-frontend-application" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/it/progetti/noboard-local-first-task-management-desktop-app</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/noboard-local-first-task-management-desktop-app" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/noboard-local-first-task-management-desktop-app" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/noboard-local-first-task-management-desktop-app" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/en/projects/noboard-local-first-task-management-desktop-app</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/noboard-local-first-task-management-desktop-app" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/noboard-local-first-task-management-desktop-app" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/noboard-local-first-task-management-desktop-app" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/it/progetti/ramzen-ramen-restaurant-conversion-website</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/ramzen-ramen-restaurant-conversion-website" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/ramzen-ramen-restaurant-conversion-website" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/ramzen-ramen-restaurant-conversion-website" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/en/projects/ramzen-ramen-restaurant-conversion-website</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/progetti/ramzen-ramen-restaurant-conversion-website" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/projects/ramzen-ramen-restaurant-conversion-website" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/progetti/ramzen-ramen-restaurant-conversion-website" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/it/servizi/app-digital-products</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi/app-digital-products" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/services/app-digital-products" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi/app-digital-products" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/en/services/app-digital-products</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi/app-digital-products" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/services/app-digital-products" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi/app-digital-products" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/it/servizi-extra/social-media-content-marketing</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi-extra/social-media-content-marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/additional-services/social-media-content-marketing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi-extra/social-media-content-marketing" />
+  </url>
+  <url>
+    <loc>https://klyk.studio/en/additional-services/social-media-content-marketing</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://klyk.studio/it/servizi-extra/social-media-content-marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://klyk.studio/en/additional-services/social-media-content-marketing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klyk.studio/it/servizi-extra/social-media-content-marketing" />
   </url>
 </urlset>

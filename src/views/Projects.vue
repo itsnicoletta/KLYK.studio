@@ -36,7 +36,7 @@
     </aside>
 
     <!-- ARCHIVE -->
-    <section id="projectsArchive" class="mt-40 px-22 py-20 flex flex-col gap-8
+    <main id="projectsArchive" class="mt-40 px-22 py-20 flex flex-col gap-8
            max-lg:mt-28 max-lg:px-20 max-lg:py-14 max-lg:gap-8
            max-sm:mt-20 max-sm:px-7 max-sm:py-10 max-sm:gap-5">
         <header class="flex flex-col items-center pb-20 max-lg:pb-10 max-sm:pb-6">
@@ -54,9 +54,9 @@
                 <div class="flex items-end justify-between mb-8 pl-47.5
                  max-lg:mb-6 max-lg:pl-35
                  max-sm:mb-4 max-sm:pl-0 max-sm:flex-col max-sm:items-end max-sm:gap-2">
-                    <h5 class="text-3xl font-display font-medium max-md:text-4xl">
+                    <h2 class="text-3xl font-display font-medium max-md:text-4xl">
                         {{ group.year }}
-                    </h5>
+                    </h2>
                     <p class="text-sm opacity-70">
                         {{ group.items.length }} {{ locale === "it" ? "progetti" : "projects" }}
                     </p>
@@ -68,7 +68,7 @@
                 </div>
             </section>
         </div>
-    </section>
+    </main>
 
     <Footer />
     <ShaderBottom />

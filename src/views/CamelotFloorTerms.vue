@@ -1,4 +1,14 @@
 <script setup>
+import { useSeo } from '../utils/seo.js'
+
+useSeo({
+  title: 'Camelot Floor – Terms | KLYK Studio',
+  description: 'Terms for using Camelot Floor, including the licence, trial, renewal and cancellation.',
+  path: '/camelot-floor/terms',
+  lang: 'en',
+})
+useHead({ meta: [{ name: 'theme-color', content: '#F4F1EA' }] })
+
 import CamelotFloorFooter from '../components/CamelotFloorFooter.vue'
 import { ACCOUNT_URL, BUSINESS_DETAILS, PRICE, SUPPORT_EMAIL, TRIAL_DAYS, supportLink } from '../data/camelotFloor.js'
 </script>

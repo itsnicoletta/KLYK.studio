@@ -1,0 +1,26 @@
+diff --git a/skills/cro/references/form.md b/skills/cro/references/form.md
+index 1f7854b..fac48e7 100644
+--- a/skills/cro/references/form.md
++++ b/skills/cro/references/form.md
+@@ -77,7 +77,7 @@ For each field, ask:
+ ## Field-by-Field Optimization
+ 
+ ### Email Field
+-- Single field, no confirmation
++- Use one email input field.
+ - Inline validation
+ - Typo detection (did you mean gmail.com?)
+ - Proper mobile keyboard
+diff --git a/skills/cro/references/screen-simplification.md b/skills/cro/references/screen-simplification.md
+index 54b0b76..5e325ff 100644
+--- a/skills/cro/references/screen-simplification.md
++++ b/skills/cro/references/screen-simplification.md
+@@ -10,7 +10,7 @@ From the screen alone, without anything the visitor saw before it, answer:
+ 2. **What do I get?**
+ 3. **Where do I act?**
+ 
+-Quote the words on the screen that give each answer. A missing or vague answer is the first gap to fix, before any cutting. Run the test on the original and on the rewrite: the rewrite must answer all three.
++Quote the words on the screen that give each answer. A missing or vague answer is the first gap to fix, before any cutting. Compare the original and the revised page. Check whether each version makes the offer, its benefit, and the next step clear.
+ 
+ ## Count Before and After
+ 

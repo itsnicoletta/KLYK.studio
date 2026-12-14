@@ -1,4 +1,19 @@
-# SEO Audit Tecnico KLYK Studio
+# Audit SEO e AI SEO di KLYK Studio
+
+## Nuxt · 14 dicembre 2026
+
+| Priorità | Riscontro | Intervento |
+| --- | --- | --- |
+| Alta | Il dominio pubblico serve ancora la SPA. La home italiana e il nuovo URL del servizio restituiscono lo stesso titolo e nessun asset Nuxt. | La build Netlify genera l’HTML completo in `.output/public`. Manca la pubblicazione su `klyk.studio`. |
+| Alta | I case study condividevano titolo e descrizione tra italiano e inglese. Undici pagine italiane usavano lo stesso testo generico. | Titoli e descrizioni nella lingua della pagina. Testi italiani basati sulle attività e sui dettagli già riportati nei case study. |
+| Media | Il markup dello studio e della fondatrice usava riferimenti differenti. L’audit rimandava a un URL storico. | Identificatori stabili per studio e fondatrice, URL canonici nei dati strutturati e dati dell’app Camelot Floor coerenti con la pagina di download. |
+| Media | Le anteprime dei progetti potevano partire insieme agli altri asset della pagina. | Caricamento differito per card e gallerie. Aggiunto un poster ai video dei progetti. |
+
+`npm run generate` ha generato 57 pagine canoniche e 27 coppie di traduzioni reciproche. Verificati titoli e descrizioni unici, un H1 per pagina, link interni, robots.txt e parsing JSON-LD. Le misure sul campo dei Core Web Vitals, l’indicizzazione in Search Console e le citazioni nelle risposte AI restano da misurare dopo la pubblicazione.
+
+Le skill SEO Audit e AI SEO sono state lette al commit `64d38bd` dopo la scansione statica con SkillSpector 2.13.7. Il report ha restituito una segnalazione media per SEO Audit e cinque medie per AI SEO, con copertura parziale per quest’ultima. Sono state applicate le indicazioni testuali. I comandi npm e lo script di rete delle skill non sono stati eseguiti.
+
+## Archivio · audit precedente alla migrazione
 
 Framework: Vue 3 con Vite, Vue Router in history mode e head management con `@vueuse/head` / `@unhead/vue`.
 
