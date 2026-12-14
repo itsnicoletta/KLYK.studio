@@ -86,9 +86,20 @@ async (page) => {
         await page.getByText(`Team · ${outcome}`, { exact: true }).waitFor();
       }
     }
+
+    const callPath = locale === "it" ? "/it/call-conoscitiva/" : "/en/introductory-call/";
+    const callTitle = locale === "it" ? "Call conoscitiva di 15 minuti" : "15-minute introductory call";
+    await page.goto(origin + callPath, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: callTitle, exact: true }).waitFor();
+    const bookingCTA = page.locator('main header a[href="#booking"]');
+    await checkLayout(390, bookingCTA);
+    await bookingCTA.click();
+    await page.waitForURL(/#booking$/);
+    await page.locator('#booking a[href^="https://calendly.com/"]').waitFor();
+    check(!(await page.locator("main").innerText()).toLowerCase().includes("audit"), `Old audit copy in ${locale}`);
   }
 
   check(pageErrors.length === 0, pageErrors.join("\n"));
 
-  return "KLYK browser checks passed: About, social and quote-only packages, and contact in IT and EN";
+  return "KLYK browser checks passed: About, service packages, contact and introductory call in IT and EN";
 }

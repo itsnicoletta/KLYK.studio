@@ -71,7 +71,19 @@
 
 [[redirects]]
   from = "/quick-audit"
-  to = "/it/audit-sito-brand"
+  to = "/it/call-conoscitiva"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/it/audit-sito-brand"
+  to = "/it/call-conoscitiva"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/website-brand-audit"
+  to = "/en/introductory-call"
   status = 301
   force = true
 

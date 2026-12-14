@@ -6,7 +6,7 @@ export const pagePaths = {
   projects: { it: "progetti", en: "projects" },
   about: { it: "chi-siamo", en: "about" },
   contacts: { it: "contatti", en: "contact" },
-  quickAudit: { it: "audit-sito-brand", en: "website-brand-audit" },
+  quickAudit: { it: "call-conoscitiva", en: "introductory-call" },
   services: { it: "servizi", en: "services" },
   otherServices: { it: "servizi-extra", en: "additional-services" },
   projectDetail: { it: "progetti", en: "projects" },

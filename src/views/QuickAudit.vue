@@ -2,81 +2,43 @@
     <Navbar />
     <ShaderTop />
 
-    <!-- Desktop-first, solo max-* per override -->
-    <main class="mt-30 px-[88px] py-20
-           max-lg:mt-24 max-lg:px-[80px] max-lg:py-16
-           max-sm:mt-16 max-sm:px-[24px] max-sm:py-12">
-        <!-- HERO -->
-        <section class="flex flex-col items-center justify-center my-24 max-sm:my-8 max-sm:mb-16">
-            <div ref="heroEl" class="max-w-3xl w-full flex flex-col items-center gap-6 max-sm:gap-4">
-                <h1 class="text-center text-4xl font-display font-medium leading-tight max-sm:text-3xl">
+    <main class="mx-auto w-full max-w-[80rem] px-6 pt-28 pb-16 sm:px-8 sm:pt-36 lg:px-14 lg:pt-44">
+        <header class="grid gap-8 pb-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] lg:items-end lg:gap-16">
+            <div class="min-w-0">
+                <h1 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-tight">
                     {{ t("audit.h1") }}
                 </h1>
-
-                <h2 class="text-center text-lg opacity-85 max-sm:text-base">
-                    {{ t("audit.subtitle") }}
-                </h2>
-
-                <Button variant="primary" size="large" @click="scrollToBooking" class="max-sm:w-full">
-                    {{ t("audit.slot") }}
-                </Button>
-            </div>
-        </section>
-
-        <!-- TRUST CARDS -->
-        <section
-            class="flex flex-col w-full mx-auto items-center justify-center gap-8 mb-32 max-lg:mb-24 max-sm:mb-16">
-            <div class="w-full max-w-5xl">
-                <div ref="trustCardsEl" class="grid grid-cols-3 gap-6 max-sm:grid-cols-1 max-sm:gap-4">
-                    <div class="rounded-3xl border border-[var(--color-body-primary)] bg-black/20 p-6 max-sm:p-5">
-                        <h3 class="font-medium text-lg max-sm:text-base">{{ t("audit.what") }}</h3>
-                        <ul class="mt-3 space-y-2 text-base opacity-85 max-sm:text-sm">
-                            <li v-for="item in t('audit.whatItems')" :key="item">{{ item }}</li>
-                        </ul>
-                    </div>
-
-                    <div class="rounded-3xl border border-[var(--color-body-primary)] bg-black/20 p-6 max-sm:p-5">
-                        <h3 class="font-medium text-lg max-sm:text-base">{{ t("audit.forYou") }}</h3>
-                        <ul class="mt-3 space-y-2 text-base opacity-85 max-sm:text-sm">
-                            <li v-for="item in t('audit.forYouItems')" :key="item">{{ item }}</li>
-                        </ul>
-                    </div>
-
-                    <div class="rounded-3xl border border-[var(--color-body-primary)] bg-black/20 p-6 max-sm:p-5">
-                        <h3 class="font-medium text-lg max-sm:text-base">{{ t("audit.notForYou") }}</h3>
-                        <ul class="mt-3 space-y-2 text-base opacity-85 max-sm:text-sm">
-                            <li v-for="item in t('audit.notForYouItems')" :key="item">{{ item }}</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BOOKING -->
-        <section ref="bookingSectionEl" class="flex flex-col gap-6 w-full mx-auto my-24 items-center justify-center
-             max-sm:gap-4 max-sm:my-24">
-            <div ref="bookingHeaderEl" class="max-w-3xl text-center">
-                <h2 class="font-display font-medium text-3xl max-sm:text-2xl">
-                    {{ t("audit.bookingTitle") }}
-                </h2>
-                <p class="mt-2 text-base opacity-80 max-sm:text-sm">
-                    {{ t("audit.bookingText") }}
-                </p>
+                <p class="mt-4 max-w-xl text-xl leading-snug text-base-300">{{ t("audit.subtitle") }}</p>
+                <a href="#booking"
+                    class="mt-6 inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2 font-semibold transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4">
+                    <span class="text-[#141414]">{{ t("audit.slot") }}</span>
+                </a>
             </div>
 
-            <!-- Calendly card -->
-            <div ref="calendlyWrapEl" class="flex items-center justify-center w-3/5 max-sm:w-full">
-                <div ref="calendlyHostEl" class="w-full h-auto"
-                    :style="{ minWidth: '320px', height: calendlyHeight }" />
+            <div class="border-l-2 border-accent pl-5">
+                <h2 class="font-display text-xl font-medium">{{ t("audit.agendaTitle") }}</h2>
+                <ul class="mt-3 list-disc space-y-2 pl-5 text-base-300">
+                    <li v-for="item in t('audit.agenda')" :key="item">{{ item }}</li>
+                </ul>
             </div>
+        </header>
 
-            <p class="text-base opacity-70 text-center max-w-3xl max-sm:text-sm">
-                {{ t("audit.tip") }}
-            </p>
+        <section id="booking" aria-labelledby="booking-title"
+            class="flex scroll-mt-24 flex-col items-center gap-6 border-t border-white/20 py-10 lg:py-14">
+            <div class="text-center">
+                <h2 id="booking-title" class="font-display text-3xl font-medium">{{ t("audit.bookingTitle") }}</h2>
+                <p class="mt-2 text-base-300">{{ t("audit.bookingText") }}</p>
+                <a :href="CALENDLY_URL" target="_blank" rel="noopener noreferrer"
+                    class="mt-3 inline-flex min-h-11 items-center underline underline-offset-4">
+                    {{ t("audit.calendarLink") }}
+                </a>
+            </div>
+            <div v-show="!calendarUnavailable" ref="calendlyHostEl"
+                class="h-[clamp(720px,80vh,900px)] w-full max-w-4xl max-sm:w-[calc(100%+3rem)]" />
         </section>
 
         <!-- FORM (after booking) -->
-        <section v-if="showIntakeForm" id="intake-form" ref="intakeSectionEl" class="w-full">
+        <section v-if="showIntakeForm" id="intake-form" class="w-full">
             <div class="mx-auto w-full max-w-3xl rounded-4xl border border-[var(--color-body-primary)] bg-black/20 p-8
                max-sm:p-5">
                 <h3 class="font-display font-medium text-2xl max-sm:text-xl">
@@ -95,12 +57,10 @@
                     <input type="hidden" name="source_path" :value="route.fullPath" />
                     <input type="hidden" name="submitted_at" :value="submittedAt" />
 
-                    <!-- ... i tuoi altri campi ... -->
-
                     <div class="grid grid-cols-2 gap-5 max-md:grid-cols-1 max-sm:gap-4">
                         <div class="flex flex-col gap-2">
-                            <label class="text-sm font-medium">{{ t("contacts.name") }}</label>
-                            <input v-model.trim="form.name" name="name" type="text" required :placeholder="t('contacts.namePlaceholder')"
+                            <label for="call-name" class="text-sm font-medium">{{ t("contacts.name") }}</label>
+                            <input v-model.trim="form.name" id="call-name" name="name" type="text" autocomplete="name" required :placeholder="t('contacts.namePlaceholder')"
                                 class="w-full rounded-2xl border border-[var(--color-body-primary)]
                        bg-black/10 px-4 py-3 text-base
                        focus:outline-none focus:ring-2 focus:ring-[var(--color-text-primary)]
@@ -108,8 +68,8 @@
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-sm font-medium">{{ t("contacts.email") }}</label>
-                            <input v-model.trim="form.email" name="email" type="email" required
+                            <label for="call-email" class="text-sm font-medium">{{ t("contacts.email") }}</label>
+                            <input v-model.trim="form.email" id="call-email" name="email" type="email" autocomplete="email" required
                                 placeholder="you@email.com" class="w-full rounded-2xl border border-[var(--color-body-primary)]
                        bg-black/10 px-4 py-3 text-base
                        focus:outline-none focus:ring-2 focus:ring-[var(--color-text-primary)]
@@ -117,67 +77,45 @@
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-sm font-medium">{{ t("audit.objective") }}</label>
-                            <select v-model="form.objective" name="objective" required class="w-full rounded-2xl border border-[var(--color-body-primary)]
+                            <label for="call-objective" class="text-sm font-medium">{{ t("audit.objective") }}</label>
+                            <select v-model="form.objective" id="call-objective" name="objective" required class="w-full rounded-2xl border border-[var(--color-body-primary)]
                        bg-black/10 px-4 py-3 text-base
                        focus:outline-none focus:ring-2 focus:ring-[var(--color-text-primary)]
                        max-sm:text-sm">
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="" disabled>Select
-                                    {{ t("audit.select") }}</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="landing_page">
-                                    Landing page</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="branding">Branding
-                                </option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="portfolio">
-                                    Portfolio</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]"
-                                    value="immersive_experience">Immersive experience</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="others">Others
-                                </option>
+                                <option value="" disabled>{{ t("audit.select") }}</option>
+                                <option v-for="(label, value) in t('audit.objectives')" :key="value" :value="value"
+                                    class="bg-stone-700 text-[var(--color-text-primary)]">{{ label }}</option>
                             </select>
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-sm font-medium">Budget</label>
-                            <select v-model="form.budget" name="budget" required class="w-full rounded-2xl border border-[var(--color-body-primary)]
+                            <label for="call-budget" class="text-sm font-medium">{{ t("audit.budget") }}</label>
+                            <select v-model="form.budget" id="call-budget" name="budget" class="w-full rounded-2xl border border-[var(--color-body-primary)]
                        bg-black/10 px-4 py-3 text-base
                        focus:outline-none focus:ring-2 focus:ring-[var(--color-text-primary)]
                        max-sm:text-sm">
-                                <option value="" disabled>Select one</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="under_500">Under
-                                    €500</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="500_1500">
-                                    €500/€1,500</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="1500_5000">
-                                    €1,500/€5,000</option>
-                                <option class="bg-stone-700 text-[var(--color-text-primary)]" value="5000_plus">€5,000+
-                                </option>
+                                <option value="">{{ t("audit.select") }}</option>
+                                <option v-for="(label, value) in t('audit.budgets')" :key="value" :value="value"
+                                    class="bg-stone-700 text-[var(--color-text-primary)]">{{ label }}</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2">
-                        <label class="text-sm font-medium">{{ t("audit.timeline") }}</label>
-                        <select v-model="form.timeline" name="timeline" required class="w-full rounded-2xl border border-[var(--color-body-primary)]
+                        <label for="call-timeline" class="text-sm font-medium">{{ t("audit.timeline") }}</label>
+                        <select v-model="form.timeline" id="call-timeline" name="timeline" class="w-full rounded-2xl border border-[var(--color-body-primary)]
                      bg-black/10 px-4 py-3 text-base
                      focus:outline-none focus:ring-2 focus:ring-[var(--color-text-primary)]
                      max-sm:text-sm">
-                            <option class="bg-stone-700 text-[var(--color-text-primary)]" value="" disabled>Select one
-                            </option>
-                            <option class="bg-stone-700 text-[var(--color-text-primary)]" value="2_4_weeks">2-4 weeks
-                            </option>
-                            <option class="bg-stone-700 text-[var(--color-text-primary)]" value="1_2_months">1-2 months
-                            </option>
-                            <option class="bg-stone-700 text-[var(--color-text-primary)]" value="3_plus_months">3+
-                                months</option>
-                            <option class="bg-stone-700 text-[var(--color-text-primary)]" value="not_sure">Not sure yet
-                            </option>
+                            <option value="">{{ t("audit.select") }}</option>
+                            <option v-for="(label, value) in t('audit.timelines')" :key="value" :value="value"
+                                class="bg-stone-700 text-[var(--color-text-primary)]">{{ label }}</option>
                         </select>
                     </div>
 
                     <div class="flex flex-col gap-2">
-                        <label class="text-sm font-medium">{{ t("audit.notes") }}</label>
-                        <textarea v-model.trim="form.notes" name="notes" rows="4"
+                        <label for="call-notes" class="text-sm font-medium">{{ t("audit.notes") }}</label>
+                        <textarea v-model.trim="form.notes" id="call-notes" name="notes" rows="4"
                             :placeholder="t('contacts.messagePlaceholder')" class="w-full rounded-2xl border border-[var(--color-body-primary)]
                      bg-black/10 px-4 py-3 text-base
                      focus:outline-none focus:ring-2 focus:ring-[var(--color-text-primary)]
@@ -214,10 +152,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-gsap.registerPlugin(ScrollTrigger)
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+
 
 import Navbar from '../components/Navbar.vue'
 import Footer from '../components/Footer.vue'
@@ -231,14 +167,8 @@ const CALENDLY_URL = 'https://calendly.com/klyk-studio/quick-audit'
 const { locale, t } = useI18n()
 const route = useRoute()
 
-const bookingSectionEl = ref(null)
 const calendlyHostEl = ref(null)
-
-const heroEl = ref(null)
-const trustCardsEl = ref(null)
-const bookingHeaderEl = ref(null)
-const calendlyWrapEl = ref(null)
-const intakeSectionEl = ref(null)
+const calendarUnavailable = ref(false)
 
 const showIntakeForm = ref(false)
 const submitting = ref(false)
@@ -258,32 +188,34 @@ const form = ref({
     notes: ''
 })
 
-const calendlyHeight = computed(() => 'clamp(720px, 80vh, 900px)')
-
-function scrollToBooking() {
-    bookingSectionEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
 /* ---------------- Calendly embed ---------------- */
 function loadCalendlyScript() {
+    if (window.Calendly?.initInlineWidget) return Promise.resolve()
+
     return new Promise((resolve, reject) => {
         const existing = document.querySelector(
             'script[src="https://assets.calendly.com/assets/external/widget.js"]'
         )
-        if (existing) return resolve()
-
-        const s = document.createElement('script')
-        s.src = 'https://assets.calendly.com/assets/external/widget.js'
-        s.async = true
-        s.onload = resolve
-        s.onerror = () => reject(new Error('Calendly script failed'))
-        document.body.appendChild(s)
+        const script = existing || document.createElement('script')
+        script.addEventListener('load', resolve, { once: true })
+        script.addEventListener('error', () => {
+            script.remove()
+            reject(new Error('Calendly script failed'))
+        }, { once: true })
+        if (!existing) {
+            script.src = 'https://assets.calendly.com/assets/external/widget.js'
+            script.async = true
+            document.body.appendChild(script)
+        }
     })
 }
 
 function initCalendly() {
     if (!calendlyHostEl.value) return
-    if (!window.Calendly?.initInlineWidget) return
+    if (!window.Calendly?.initInlineWidget) {
+        calendarUnavailable.value = true
+        return
+    }
 
     calendlyHostEl.value.innerHTML = ''
     window.Calendly.initInlineWidget({
@@ -351,90 +283,19 @@ async function submitIntake(event) {
     }
 }
 
-/* ---------------- Simple animations ---------------- */
-let ctx = null
-
 onMounted(async () => {
     window.addEventListener('message', onCalendlyMessage)
-
-    // Calendly
-    await loadCalendlyScript()
-    await nextTick()
-    initCalendly()
-
-    // Animations (respect reduced motion)
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-    if (reduceMotion) return
-
-    ctx = gsap.context(() => {
-        // HERO in
-        if (heroEl.value) {
-            gsap.from(heroEl.value, {
-                opacity: 0,
-                y: 28,
-                duration: 0.9,
-                ease: 'power2.out'
-            })
-        }
-
-        // Trust cards stagger
-        if (trustCardsEl.value?.children?.length) {
-            gsap.from(trustCardsEl.value.children, {
-                opacity: 0,
-                y: 22,
-                duration: 0.8,
-                ease: 'power2.out',
-                stagger: 0.12,
-                scrollTrigger: {
-                    trigger: trustCardsEl.value,
-                    start: 'top 75%',
-                    end: 'bottom 40%',
-                    toggleActions: 'play none none reverse'
-                }
-            })
-        }
-
-        // Booking header + calendly
-        if (bookingHeaderEl.value) {
-            gsap.from(bookingHeaderEl.value, {
-                opacity: 0,
-                y: 22,
-                duration: 0.8,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: bookingHeaderEl.value,
-                    start: 'top 75%',
-                    end: 'bottom 40%',
-                    toggleActions: 'play none none reverse'
-                }
-            })
-        }
-
-        if (calendlyWrapEl.value) {
-            gsap.from(calendlyWrapEl.value, {
-                opacity: 0,
-                y: 22,
-                duration: 0.8,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: calendlyWrapEl.value,
-                    start: 'top 75%',
-                    end: 'bottom 40%',
-                    toggleActions: 'play none none reverse'
-                }
-            })
-        }
-    })
+    try {
+        await loadCalendlyScript()
+        initCalendly()
+    } catch {
+        calendarUnavailable.value = true
+    }
 })
 
 onBeforeUnmount(() => {
     window.removeEventListener('message', onCalendlyMessage)
-    ctx?.revert()
-    ScrollTrigger.getAll().forEach(t => t.kill())
 })
-
-
-
 
 useSeo(() => ({
     title: t("seo.auditTitle"),
@@ -453,7 +314,7 @@ useSeo(() => ({
             name: t("audit.h1"),
             provider: { "@id": STUDIO_ID, name: "KLYK Studio" },
             areaServed: ["Italia", "Europa"],
-            serviceType: locale.value === "it" ? "Audit di sito web, brand e UX" : "Website, brand and UX audit",
+            serviceType: t("audit.h1"),
             url: absoluteUrl(localizedPath(locale.value, "quickAudit")),
         },
         breadcrumbSchema([
