@@ -43,7 +43,10 @@ export const organizationSchema = {
 export function absoluteUrl(path = "/") {
   if (!path) return SITE_URL;
   if (/^https?:\/\//i.test(path)) return path;
-  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  // Il sito live (Netlify) reindirizza /percorso -> /percorso/: canonical e hreflang devono puntare già lì.
+  const needsSlash = !/[?#]/.test(normalized) && !normalized.endsWith("/") && !/\.[a-z0-9]+$/i.test(normalized);
+  return `${SITE_URL}${needsSlash ? `${normalized}/` : normalized}`;
 }
 
 export function breadcrumbSchema(items) {
