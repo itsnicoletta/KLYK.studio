@@ -23,7 +23,7 @@ Stato: 29 pagine indicizzate, 70 non indicizzate.
 | Rilevata, non indicizzata | 38 | Google conosce le URL ma non le ha ancora scansionate. Tipico di un sito appena migrato. | Attesa. Richiedere l'indicizzazione dopo la verifica dello slash. |
 | Scansionata, non indicizzata | 6 | Esempi: `/about`, `/contacts` (redirect 301), `/it/chi-siamo`, `/it/progetti/focusflow-…`, `/en/projects/paper-museum-…`, `/it/call-conoscitiva` (scansionata il 26/12). Le URL senza slash rientrano nella stessa causa. | Dopo il deploy, ricontrollare. Se restano, valutare i contenuti di `/it/call-conoscitiva` e dei case study. |
 
-## Archivio · audit precedente alla migrazione
+## Archivio · audit precedente alla migrazione prova 
 
 > Questo audit descrive lo stato pre-migrazione (Vue 3 SPA). È superato dalla migrazione a Nuxt sopra: lo si conserva solo come storico. I punti ancora validi sono ripresi nella sezione "Attività manuali" e nelle azioni aperte.
 
