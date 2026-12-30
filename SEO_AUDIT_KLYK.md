@@ -23,6 +23,29 @@ Stato: 29 pagine indicizzate, 70 non indicizzate.
 | Rilevata, non indicizzata | 38 | Google conosce le URL ma non le ha ancora scansionate. Tipico di un sito appena migrato. | Attesa. Richiedere l'indicizzazione dopo la verifica dello slash. |
 | Scansionata, non indicizzata | 6 | Esempi: `/about`, `/contacts` (redirect 301), `/it/chi-siamo`, `/it/progetti/focusflow-…`, `/en/projects/paper-museum-…`, `/it/call-conoscitiva` (scansionata il 26/12). Le URL senza slash rientrano nella stessa causa. | Dopo il deploy, ricontrollare. Se restano, valutare i contenuti di `/it/call-conoscitiva` e dei case study. |
 
+## Backlink · piano
+
+Obiettivo: far citare lo studio e i case study da siti esterni affidabili, con link naturali verso le pagine reali (`/it/progetti/…`, `/it/servizi/…`, home).
+
+Stato iniziale: da misurare in Search Console, sezione "Link", prima di iniziare. Registrare domini che rimandano e numero di link, per confrontarli ogni mese.
+
+Azioni, in ordine di priorità:
+
+1. **Profili esistenti da allineare.** Sito, LinkedIn dello studio e della fondatrice, Instagram, Behance o Dribbble, Google Business Profile (Brescia). Ogni profilo deve linkare la home o la pagina pertinente, con lo stesso nome e la stessa descrizione.
+2. **Clienti e partner.** Chiedere a ogni cliente che ha un sito in produzione di linkare il proprio case study dal sito o da una pagina "lavori con". È il link più forte e più pertinente.
+3. **Camelot Floor.** Link dalla pagina di download e da eventuali liste di app o lancio su community di prodotto, quando previsto.
+4. **Showcase di settore.** Candidare i progetti a vetrine di design e sviluppo (es. Awwwards, CSS Design Awards, showcase della community Vue/Nuxt o Webflow, dove accettano il progetto). Solo progetti realmente pubblicati.
+5. **Directory locali e di categoria.** Camera di Commercio di Brescia, directory di agenzie creative italiane, eventuali associazioni di categoria cui lo studio è iscritto. Ogni voce con nome, descrizione e link uniformi.
+6. **Contenuti ospitati altrove.** Articoli o interviste su blog di design e tecnologia italiani, con un case study come argomento. Il link deve stare nel testo, non in un box promozionale.
+
+Regole:
+
+- Anchor text naturale: nome dello studio, nome del progetto o frase descrittiva. Niente parole chiave ripetute.
+- Non acquistare link, non scambiarli in blocco e non usare reti di siti creati per il link building. Sono violazioni delle linee guida di Google e possono portare a un'azione manuale.
+- Una sola richiesta di link per contatto, con una motivazione concreta.
+
+Verifica mensile: nuovi domini che rimandano (Search Console, sezione "Link"), link verso pagine che restituiscono 404 o redirect, e crescita delle pagine indicizzate.
+
 ## Archivio · audit precedente alla migrazione prova 
 
 > Questo audit descrive lo stato pre-migrazione (Vue 3 SPA). È superato dalla migrazione a Nuxt sopra: lo si conserva solo come storico. I punti ancora validi sono ripresi nella sezione "Attività manuali" e nelle azioni aperte.
